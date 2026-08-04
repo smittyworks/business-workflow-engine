@@ -1,63 +1,101 @@
-// Workflow page — task list built in issue #5
-// For now, shows a confirmation that the wizard completed successfully.
 'use client'
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { UserContext } from '@/lib/engine/types'
+import type { WorkflowTemplate } from '@/lib/engine/types'
+import { useWorkflowStore } from '@/lib/workflow-store'
+import { WorkflowHeader } from '@/components/workflow/workflow-header'
+import { TaskList } from '@/components/workflow/task-list'
 import { WIZARD_STORAGE_KEY } from '@/lib/wizard'
 
 export default function WorkflowPage() {
   const router = useRouter()
   const [context, setContext] = useState<UserContext | null>(null)
+  const [template, setTemplate] = useState<WorkflowTemplate | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    const saved = localStorage.getItem('bwe-user-context')
-    if (!saved) {
+    const savedContext = localStorage.getItem('bwe-user-context')
+    if (!savedContext) {
       router.replace('/')
       return
     }
-    setContext(JSON.parse(saved) as UserContext)
+
+    const ctx = JSON.parse(savedContext) as UserContext
+    setContext(ctx)
+
+    // Load the matching template based on industry + state
+    const templateId = resolveTemplateId(ctx.industry, ctx.state)
+    import(`@/templates/${templateId}.json`)
+      .then((mod) => setTemplate(mod.default as WorkflowTemplate))
+      .catch(() =>
+        setError(
+          `No template found for ${ctx.industry} in ${ctx.state}. More templates coming soon.`
+        )
+      )
   }, [router])
 
-  if (!context) return null
-
-  return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <Card className="w-full max-w-lg">
-        <CardHeader>
-          <CardTitle>Your workflow is ready</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3 text-sm">
-          <Row label="Industry" value={context.industry} />
-          <Row label="State" value={context.state} />
-          <Row label="City" value={context.city ?? '—'} />
-          <Row label="Structure" value={context.businessStructure} />
-          <Row
-            label="Accepts credit cards"
-            value={context.flags?.acceptsCreditCards ? 'Yes' : 'No'}
-          />
-          <p className="pt-2 text-muted-foreground">
-            Task list UI coming in issue #5.
-          </p>
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4">
+        <div className="max-w-md space-y-4 text-center">
+          <p className="text-muted-foreground">{error}</p>
           <button
             onClick={() => router.push('/')}
-            className="text-xs text-muted-foreground underline underline-offset-2"
+            className="text-sm underline underline-offset-2"
           >
-            Start over
+            Go back and choose a different industry
           </button>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
+    )
+  }
+
+  if (!context || !template) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-sm text-muted-foreground">Loading your workflow...</p>
+      </div>
+    )
+  }
+
+  return <WorkflowView context={context} template={template} />
+}
+
+function WorkflowView({
+  context,
+  template,
+}: {
+  context: UserContext
+  template: WorkflowTemplate
+}) {
+  const router = useRouter()
+  const store = useWorkflowStore(template, context)
+
+  function handleReset() {
+    localStorage.removeItem('bwe-user-context')
+    localStorage.removeItem(WIZARD_STORAGE_KEY)
+    localStorage.removeItem('bwe-task-progress')
+    router.push('/')
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="mx-auto max-w-2xl px-4 py-8 space-y-8">
+        <WorkflowHeader workflow={store.workflow} onReset={handleReset} />
+        <TaskList store={store} />
+      </div>
     </div>
   )
 }
 
-function Row({ label, value }: { label: string; value: unknown }) {
-  return (
-    <div className="flex justify-between">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="font-medium">{String(value)}</span>
-    </div>
-  )
+/**
+ * Maps industry + state to a template file ID.
+ * Extend this as more templates are added.
+ */
+function resolveTemplateId(industry: string, state: string): string {
+  const normalized = industry.toLowerCase().replace(/\s+/g, '-')
+  const st = state.toLowerCase()
+  return `${normalized}-${st}`
 }

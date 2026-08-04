@@ -113,6 +113,10 @@
       "reorderable": false,
       "estimatedCost": 40,
       "estimatedTime": "30 minutes",
+      "stateModel": {
+        "states": ["not_started", "in_progress", "waiting", "completed"],
+        "waitLabel": "Waiting for SOS processing"
+      },
       "dependsOn": ["pass-state-exam", "live-scan"],
       "description": "Submit the official Notary Public Application to the California Secretary of State along with your exam results and course completion certificate.",
       "why": "This is the formal application step that kicks off the SOS review and commission issuance. Without it, nothing moves forward.",
@@ -136,6 +140,10 @@
       "reorderable": false,
       "estimatedCost": 0,
       "estimatedTime": "6–10 weeks (waiting period)",
+      "stateModel": {
+        "states": ["not_started", "waiting", "completed"],
+        "waitLabel": "Waiting for commission in the mail"
+      },
       "dependsOn": ["submit-sos-application"],
       "description": "Wait for the Secretary of State to issue your official commission certificate by mail. This is the legal authorization to act as a California notary.",
       "why": "You cannot legally perform notarial acts until you hold a valid commission. Everything that follows — bond, seal, clients — depends on this.",
@@ -406,6 +414,10 @@
       "reorderable": false,
       "estimatedCost": 35,
       "estimatedTime": "1 hour",
+      "stateModel": {
+        "states": ["not_started", "in_progress", "waiting", "completed"],
+        "waitLabel": "Waiting for county clerk acceptance"
+      },
       "dependsOn": ["choose-business-name"],
       "conditions": [
         { "field": "businessStructure", "operator": "eq", "value": "sole_proprietor" }
@@ -433,6 +445,10 @@
       "reorderable": false,
       "estimatedCost": 55,
       "estimatedTime": "4 weeks (publishing period)",
+      "stateModel": {
+        "states": ["not_started", "waiting", "completed"],
+        "waitLabel": "Publication in progress (4 weeks)"
+      },
       "dependsOn": ["file-fbn"],
       "conditions": [
         { "field": "businessStructure", "operator": "eq", "value": "sole_proprietor" }
@@ -506,6 +522,10 @@
       "reorderable": true,
       "estimatedCost": 50,
       "estimatedTime": "1 hour",
+      "stateModel": {
+        "states": ["not_started", "in_progress", "waiting", "completed", "expired"],
+        "waitLabel": "Waiting for city approval"
+      },
       "dependsOn": ["choose-business-name"],
       "description": "Many California cities require a business license even for home-based sole proprietors. Requirements and fees vary by city.",
       "why": "Operating without a required business license can result in fines. It also lends legitimacy when clients or signing services ask for your business credentials.",
@@ -602,6 +622,10 @@
       "reorderable": false,
       "estimatedCost": 0,
       "estimatedTime": "45 minutes (+ 1–2 weeks for postcard verification)",
+      "stateModel": {
+        "states": ["not_started", "in_progress", "waiting", "completed"],
+        "waitLabel": "Waiting for verification postcard"
+      },
       "dependsOn": ["build-website"],
       "description": "Create a Google Business Profile for your notary business. This is how clients find you on Google Maps and in local search results.",
       "why": "Google Business Profile is the single highest-ROI marketing action a local business can take. It is free and drives a significant portion of local leads.",

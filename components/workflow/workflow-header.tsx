@@ -1,0 +1,73 @@
+'use client'
+
+import type { ResolvedWorkflow } from '@/lib/engine/types'
+import { formatCost } from '@/lib/format'
+
+interface WorkflowHeaderProps {
+  workflow: ResolvedWorkflow
+  onReset: () => void
+}
+
+export function WorkflowHeader({ workflow, onReset }: WorkflowHeaderProps) {
+  const { tasks, totalEstimatedCost, completedCost } = workflow
+  const total = tasks.length
+  const done = tasks.filter((t) => t.status === 'completed').length
+  const skipped = tasks.filter((t) => t.skipped).length
+  const progressPct = total > 0 ? Math.round((done / (total - skipped)) * 100) : 0
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight">
+            {workflow.template.industry}
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {workflow.template.state}
+            {workflow.template.city ? ` · ${workflow.template.city}` : ''}
+          </p>
+        </div>
+        <button
+          onClick={onReset}
+          className="shrink-0 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+        >
+          Start over
+        </button>
+      </div>
+
+      {/* Progress bar */}
+      <div className="space-y-1.5">
+        <div className="flex justify-between text-xs text-muted-foreground">
+          <span>{done} of {total - skipped} tasks complete</span>
+          <span>{progressPct}%</span>
+        </div>
+        <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+          <div
+            className="h-full rounded-full bg-primary transition-all duration-300"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Cost summary */}
+      {totalEstimatedCost > 0 && (
+        <div className="flex gap-4 rounded-lg border bg-card px-4 py-3 text-sm">
+          <CostItem label="Total estimated" value={formatCost(totalEstimatedCost)} />
+          <div className="w-px bg-border" />
+          <CostItem label="Spent so far" value={formatCost(completedCost)} />
+          <div className="w-px bg-border" />
+          <CostItem label="Remaining" value={formatCost(totalEstimatedCost - completedCost)} />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function CostItem({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex-1 text-center">
+      <div className="text-xs text-muted-foreground">{label}</div>
+      <div className="mt-0.5 font-medium">{value}</div>
+    </div>
+  )
+}

@@ -5,6 +5,7 @@ import type {
   ResolvedTask,
   ResolvedWorkflow,
   TaskCondition,
+  TaskStatus,
 } from './types'
 
 /**
@@ -48,16 +49,16 @@ function taskIsVisible(task: WorkflowTask, context: UserContext): boolean {
  *
  * @param template - The raw workflow template
  * @param context  - The user's business profile
- * @param progress - Map of taskId → { completed, skipped, userOrder }
+ * @param progress - Map of taskId → { status, skipped, userOrder }
  */
 export function resolveWorkflow(
   template: WorkflowTemplate,
   context: UserContext,
-  progress: Record<string, { completed?: boolean; skipped?: boolean; userOrder?: number }> = {}
+  progress: Record<string, { status?: TaskStatus; skipped?: boolean; userOrder?: number }> = {}
 ): ResolvedWorkflow {
   const completedIds = new Set(
     Object.entries(progress)
-      .filter(([, p]) => p.completed)
+      .filter(([, p]) => p.status === 'completed')
       .map(([id]) => id)
   )
 
@@ -74,7 +75,7 @@ export function resolveWorkflow(
       ...task,
       unlocked,
       skipped: taskProgress.skipped ?? false,
-      completed: taskProgress.completed ?? false,
+      status: taskProgress.status ?? 'not_started',
       userOrder: taskProgress.userOrder ?? null,
     }
   })
@@ -96,7 +97,7 @@ export function resolveWorkflow(
     0
   )
   const completedCost = resolvedTasks
-    .filter((t) => t.completed)
+    .filter((t) => t.status === 'completed')
     .reduce((sum, t) => sum + numericCost(t.estimatedCost), 0)
 
   return { template, tasks: resolvedTasks, totalEstimatedCost, completedCost }
