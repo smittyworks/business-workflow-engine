@@ -1,5 +1,6 @@
 'use client'
 
+import { useAuth, UserButton, SignInButton } from '@clerk/nextjs'
 import type { ResolvedWorkflow } from '@/lib/engine/types'
 import { formatCost } from '@/lib/format'
 
@@ -9,6 +10,7 @@ interface WorkflowHeaderProps {
 }
 
 export function WorkflowHeader({ workflow, onReset }: WorkflowHeaderProps) {
+  const { isSignedIn } = useAuth()
   const { tasks, totalEstimatedCost, completedCost } = workflow
   const total = tasks.length
   const done = tasks.filter((t) => t.status === 'completed').length
@@ -27,12 +29,23 @@ export function WorkflowHeader({ workflow, onReset }: WorkflowHeaderProps) {
             {workflow.template.city ? ` · ${workflow.template.city}` : ''}
           </p>
         </div>
-        <button
-          onClick={onReset}
-          className="shrink-0 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
-        >
-          Start over
-        </button>
+        <div className="flex items-center gap-3">
+          {isSignedIn ? (
+            <UserButton />
+          ) : (
+            <SignInButton mode="modal">
+              <button className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
+                Sign in to save
+              </button>
+            </SignInButton>
+          )}
+          <button
+            onClick={onReset}
+            className="shrink-0 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+          >
+            Start over
+          </button>
+        </div>
       </div>
 
       {/* Progress bar */}

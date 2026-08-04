@@ -2,17 +2,38 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import type { UserContext } from '@/lib/engine/types'
-import type { WorkflowTemplate } from '@/lib/engine/types'
-import { useWorkflowStore } from '@/lib/workflow-store'
+import { useAuth } from '@clerk/nextjs'
+import type { UserContext, WorkflowTemplate } from '@/lib/engine/types'
+import { useWorkflowStore, loadLocalProgress } from '@/lib/workflow-store'
+import type { TaskProgress } from '@/lib/workflow-store'
 import { WorkflowHeader } from '@/components/workflow/workflow-header'
 import { TaskList } from '@/components/workflow/task-list'
 import { WIZARD_STORAGE_KEY } from '@/lib/wizard'
 
+async function registerUserContext(templateKey: string, context: UserContext) {
+  try {
+    const wizardAnswers = JSON.parse(localStorage.getItem(WIZARD_STORAGE_KEY) ?? '{}')
+    const res = await fetch('/api/workflow-context', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ templateKey, wizardAnswers }),
+    })
+    if (!res.ok) {
+      const text = await res.text()
+      console.error(`[BWE] workflow-context register failed ${res.status}:`, text)
+    }
+  } catch (err) {
+    console.error('[BWE] workflow-context register error:', err)
+  }
+}
+
 export default function WorkflowPage() {
   const router = useRouter()
+  const { isLoaded, isSignedIn } = useAuth()
   const [context, setContext] = useState<UserContext | null>(null)
   const [template, setTemplate] = useState<WorkflowTemplate | null>(null)
+  const [templateKey, setTemplateKey] = useState<string | null>(null)
+  const [initialProgress, setInitialProgress] = useState<TaskProgress | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -25,9 +46,10 @@ export default function WorkflowPage() {
     const ctx = JSON.parse(savedContext) as UserContext
     setContext(ctx)
 
-    // Load the matching template based on industry + state
-    const templateId = resolveTemplateId(ctx.industry, ctx.state)
-    import(`@/templates/${templateId}.json`)
+    const key = resolveTemplateId(ctx.industry, ctx.state)
+    setTemplateKey(key)
+
+    import(`@/templates/${key}.json`)
       .then((mod) => setTemplate(mod.default as WorkflowTemplate))
       .catch(() =>
         setError(
@@ -35,6 +57,45 @@ export default function WorkflowPage() {
         )
       )
   }, [router])
+
+  // Load progress: from DB for signed-in users, from localStorage for guests
+  useEffect(() => {
+    if (!isLoaded || !templateKey) return
+
+    if (!isSignedIn) {
+      // Guest — use localStorage directly
+      setInitialProgress(loadLocalProgress())
+      return
+    }
+
+    // Authenticated — register context and load progress from DB
+    registerUserContext(templateKey, context!)
+
+    fetch(`/api/progress?template=${encodeURIComponent(templateKey)}`)
+      .then((r) => r.json())
+      .then((data: { progress: TaskProgress; isNew: boolean }) => {
+        if (data.isNew) {
+          // First login — migrate localStorage progress to DB
+          const local = loadLocalProgress()
+          if (Object.keys(local).length > 0) {
+            fetch('/api/progress', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ templateKey, progress: local }),
+            })
+              .then((r) => { if (!r.ok) r.text().then((t) => console.error('[BWE] migrate failed:', t)) })
+              .catch((err) => console.error('[BWE] migrate error:', err))
+          }
+          setInitialProgress(local)
+        } else {
+          setInitialProgress(data.progress)
+        }
+      })
+      .catch((err) => {
+        console.error('[BWE] load progress error:', err)
+        setInitialProgress(loadLocalProgress())
+      })
+  }, [isLoaded, isSignedIn, templateKey])
 
   if (error) {
     return (
@@ -52,7 +113,7 @@ export default function WorkflowPage() {
     )
   }
 
-  if (!context || !template) {
+  if (!context || !template || !initialProgress) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <p className="text-sm text-muted-foreground">Loading your workflow...</p>
@@ -60,23 +121,34 @@ export default function WorkflowPage() {
     )
   }
 
-  return <WorkflowView context={context} template={template} />
+  return (
+    <WorkflowView
+      context={context}
+      template={template}
+      templateKey={templateKey!}
+      initialProgress={initialProgress}
+    />
+  )
 }
 
 function WorkflowView({
   context,
   template,
+  templateKey,
+  initialProgress,
 }: {
   context: UserContext
   template: WorkflowTemplate
+  templateKey: string
+  initialProgress: TaskProgress
 }) {
   const router = useRouter()
-  const store = useWorkflowStore(template, context)
+  const store = useWorkflowStore(template, context, initialProgress, templateKey)
 
   function handleReset() {
+    store.resetProgress()
     localStorage.removeItem('bwe-user-context')
     localStorage.removeItem(WIZARD_STORAGE_KEY)
-    localStorage.removeItem('bwe-task-progress')
     router.push('/')
   }
 
@@ -98,10 +170,6 @@ function WorkflowView({
   )
 }
 
-/**
- * Maps industry + state to a template file ID.
- * Extend this as more templates are added.
- */
 function resolveTemplateId(industry: string, state: string): string {
   const normalized = industry.toLowerCase().replace(/\s+/g, '-')
   const st = state.toLowerCase()
