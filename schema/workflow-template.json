@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "workflow-template",
+  "title": "WorkflowTemplate",
+  "description": "Defines a business launch workflow for a given industry and jurisdiction",
+  "type": "object",
+  "required": ["id", "industry", "state", "tasks"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for this template (e.g. mobile-notary-ca)"
+    },
+    "industry": {
+      "type": "string",
+      "description": "The business vertical (e.g. Mobile Notary)"
+    },
+    "state": {
+      "type": "string",
+      "description": "Two-letter US state code (e.g. CA)"
+    },
+    "city": {
+      "type": ["string", "null"],
+      "description": "Optional city override for city-specific tasks"
+    },
+    "county": {
+      "type": ["string", "null"],
+      "description": "Optional county for county-specific requirements"
+    },
+    "businessStructures": {
+      "type": "array",
+      "description": "Which business structures this template applies to",
+      "items": {
+        "type": "string",
+        "enum": ["sole_proprietor", "llc", "s_corp", "c_corp", "partnership"]
+      }
+    },
+    "version": {
+      "type": "string",
+      "description": "Semver template version (e.g. 1.0.0)"
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/task" }
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "why": {
+          "type": "string",
+          "description": "Plain-language explanation of why this task matters"
+        },
+        "required": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether this task is mandatory. Non-required tasks can be skipped by the user."
+        },
+        "skippable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether the user can explicitly skip this task as not relevant to them"
+        },
+        "reorderable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether the user can manually reorder this task relative to siblings with no dependency relationship"
+        },
+        "estimatedCost": {
+          "type": ["number", "string"],
+          "description": "Estimated cost in USD. Use a number for fixed costs, string for variable (e.g. 'varies')"
+        },
+        "estimatedTime": {
+          "type": "string",
+          "description": "Human-readable time estimate (e.g. '20 minutes', '1-2 weeks')"
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Task IDs that must be completed before this task unlocks"
+        },
+        "conditions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/condition" },
+          "description": "Conditions that determine whether this task is shown"
+        },
+        "recurring": {
+          "$ref": "#/$defs/recurring"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "url"],
+            "properties": {
+              "label": { "type": "string" },
+              "url": { "type": "string", "format": "uri" }
+            }
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "required": ["field", "operator", "value"],
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "User profile field to evaluate (e.g. businessStructure, acceptsCreditCards)"
+        },
+        "operator": {
+          "type": "string",
+          "enum": ["eq", "neq", "in", "not_in"]
+        },
+        "value": {}
+      }
+    },
+    "recurring": {
+      "type": "object",
+      "required": ["frequency"],
+      "properties": {
+        "frequency": {
+          "type": "string",
+          "enum": ["daily", "weekly", "monthly", "yearly"]
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "enum": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+        },
+        "description": { "type": "string" }
+      }
+    }
+  }
+}
