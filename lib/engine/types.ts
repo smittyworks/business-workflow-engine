@@ -2,6 +2,20 @@ export type BusinessStructure = 'sole_proprietor' | 'llc' | 's_corp' | 'c_corp' 
 
 export type ConditionOperator = 'eq' | 'neq' | 'in' | 'not_in'
 
+export type TaskStatus =
+  | 'not_started'
+  | 'in_progress'
+  | 'waiting'
+  | 'completed'
+  | 'expired'
+
+export interface TaskStateModel {
+  /** Ordered list of valid statuses for this task. Must include 'not_started' and at least one terminal state. */
+  states: TaskStatus[]
+  /** Human-readable label shown when status is 'waiting' */
+  waitLabel?: string
+}
+
 export interface TaskCondition {
   field: string
   operator: ConditionOperator
@@ -34,6 +48,7 @@ export interface WorkflowTask {
   dependsOn?: string[]
   conditions?: TaskCondition[]
   recurring?: RecurringConfig
+  stateModel?: TaskStateModel
   links?: TaskLink[]
   resources?: string[]
   notes?: string[]
@@ -65,8 +80,8 @@ export interface ResolvedTask extends WorkflowTask {
   unlocked: boolean
   /** Whether the user has explicitly skipped this task */
   skipped: boolean
-  /** Whether the user has completed this task */
-  completed: boolean
+  /** Current lifecycle status of this task */
+  status: TaskStatus
   /** User-defined sort order override (null = use template order) */
   userOrder: number | null
 }
@@ -76,4 +91,19 @@ export interface ResolvedWorkflow {
   tasks: ResolvedTask[]
   totalEstimatedCost: number
   completedCost: number
+}
+
+/** Returns the effective states for a task (falls back to two-state model). */
+export function effectiveStates(task: WorkflowTask): TaskStatus[] {
+  return task.stateModel?.states ?? ['not_started', 'completed']
+}
+
+export function statusLabel(status: TaskStatus, waitLabel?: string): string {
+  switch (status) {
+    case 'not_started': return 'Not started'
+    case 'in_progress': return 'Mark as in progress'
+    case 'waiting': return waitLabel ?? 'Mark as waiting'
+    case 'completed': return 'Mark as complete'
+    case 'expired': return 'Mark as expired'
+  }
 }
