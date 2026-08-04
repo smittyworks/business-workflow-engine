@@ -10,9 +10,15 @@ import { Separator } from '@/components/ui/separator'
 
 interface TaskListProps {
   store: WorkflowStore
+  userContext: {
+    industry: string
+    state: string
+    city?: string
+    businessStructure: string
+  }
 }
 
-export function TaskList({ store }: TaskListProps) {
+export function TaskList({ store, userContext }: TaskListProps) {
   const [selectedTask, setSelectedTask] = useState<ResolvedTask | null>(null)
   const [draggingId, setDraggingId] = useState<string | null>(null)
 
@@ -121,6 +127,7 @@ export function TaskList({ store }: TaskListProps) {
         task={selectedTask}
         onClose={() => setSelectedTask(null)}
         store={store}
+        userContext={userContext}
       />
     </>
   )

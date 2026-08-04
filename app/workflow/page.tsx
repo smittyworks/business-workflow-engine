@@ -84,7 +84,15 @@ function WorkflowView({
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-2xl px-4 py-8 space-y-8">
         <WorkflowHeader workflow={store.workflow} onReset={handleReset} />
-        <TaskList store={store} />
+        <TaskList
+          store={store}
+          userContext={{
+            industry: context.industry,
+            state: context.state,
+            city: context.city,
+            businessStructure: context.businessStructure,
+          }}
+        />
       </div>
     </div>
   )

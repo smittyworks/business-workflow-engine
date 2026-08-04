@@ -33,6 +33,13 @@ export interface TaskLink {
   url: string
 }
 
+export interface TaskAiMetadata {
+  explanation?: string
+  commonQuestions?: string[]
+  commonMistakes?: string[]
+  tips?: string[]
+}
+
 export interface WorkflowTask {
   id: string
   title: string
@@ -49,6 +56,7 @@ export interface WorkflowTask {
   conditions?: TaskCondition[]
   recurring?: RecurringConfig
   stateModel?: TaskStateModel
+  ai?: TaskAiMetadata
   links?: TaskLink[]
   resources?: string[]
   notes?: string[]

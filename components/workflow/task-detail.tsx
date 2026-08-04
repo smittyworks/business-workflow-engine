@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useRef, useEffect } from 'react'
 import {
   Sheet,
   SheetContent,
@@ -14,14 +15,72 @@ import { effectiveStates, statusLabel } from '@/lib/engine/types'
 import type { WorkflowStore } from '@/lib/workflow-store'
 import { formatCost } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import ReactMarkdown from 'react-markdown'
 
 interface TaskDetailProps {
   task: ResolvedTask | null
   onClose: () => void
   store: WorkflowStore
+  userContext: {
+    industry: string
+    state: string
+    city?: string
+    businessStructure: string
+  }
 }
 
-export function TaskDetail({ task, onClose, store }: TaskDetailProps) {
+export function TaskDetail({ task, onClose, store, userContext }: TaskDetailProps) {
+  const [aiText, setAiText] = useState('')
+  const [aiLoading, setAiLoading] = useState(false)
+  const abortRef = useRef<AbortController | null>(null)
+
+  // Reset AI response whenever the selected task changes
+  useEffect(() => {
+    abortRef.current?.abort()
+    setAiText('')
+    setAiLoading(false)
+  }, [task?.id])
+
+  async function explain() {
+    if (!task) return
+    abortRef.current?.abort()
+    const abort = new AbortController()
+    abortRef.current = abort
+    setAiText('')
+    setAiLoading(true)
+    try {
+      const res = await fetch('/api/explain', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: abort.signal,
+        body: JSON.stringify({
+          task: {
+            title: task.title,
+            description: task.description,
+            why: task.why,
+            notes: task.notes,
+            ai: task.ai,
+          },
+          context: userContext,
+        }),
+      })
+      if (!res.ok || !res.body) throw new Error('API error')
+      const reader = res.body.getReader()
+      const decoder = new TextDecoder()
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        setAiText((prev) => prev + decoder.decode(value, { stream: true }))
+      }
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') {
+        setAiText('Sorry, something went wrong. Check that ANTHROPIC_API_KEY is set in .env.local.')
+      }
+    } finally {
+      setAiLoading(false)
+    }
+  }
+
   if (!task) return null
 
   const isTerminal = task.status === 'completed' || task.status === 'expired'
@@ -30,7 +89,7 @@ export function TaskDetail({ task, onClose, store }: TaskDetailProps) {
 
   return (
     <Sheet open={!!task} onOpenChange={(open) => !open && onClose()}>
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
+      <SheetContent className="w-full sm:max-w-lg overflow-y-auto px-6">
         <SheetHeader className="space-y-2">
           <div className="flex flex-wrap gap-1.5 pt-1">
             {task.required && <Badge variant="secondary">Required</Badge>}
@@ -123,6 +182,37 @@ export function TaskDetail({ task, onClose, store }: TaskDetailProps) {
               </ul>
             </div>
           )}
+
+          {/* AI Explain */}
+          <div className="space-y-2">
+            <button
+              onClick={explain}
+              disabled={aiLoading}
+              className={cn(
+                'flex w-full items-center justify-center gap-2 rounded-md border px-4 py-2.5 text-sm font-medium transition-colors',
+                aiLoading
+                  ? 'cursor-not-allowed border-border text-muted-foreground'
+                  : 'border-border hover:bg-muted'
+              )}
+            >
+              <span>{aiLoading ? 'Thinking...' : '✦ Explain this with AI'}</span>
+            </button>
+            {aiText && (
+              <div className="rounded-md bg-muted pl-4 pr-4 py-3 text-sm leading-relaxed">
+                <ReactMarkdown
+                  components={{
+                    p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+                    ol: ({ children }) => <ol className="list-decimal pl-5 mb-2 space-y-1">{children}</ol>,
+                    ul: ({ children }) => <ul className="list-disc pl-5 mb-2 space-y-1">{children}</ul>,
+                    li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+                    strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
+                  }}
+                >
+                  {aiText}
+                </ReactMarkdown>
+              </div>
+            )}
+          </div>
 
           <Separator />
 
