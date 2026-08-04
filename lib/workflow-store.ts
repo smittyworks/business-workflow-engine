@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 import type { ResolvedWorkflow, ResolvedTask, TaskStatus } from '@/lib/engine/types'
 import { resolveWorkflow } from '@/lib/engine/resolver'
 import type { WorkflowTemplate, UserContext } from '@/lib/engine/types'
@@ -12,7 +12,7 @@ export type TaskProgress = Record<
 
 const PROGRESS_KEY = 'bwe-task-progress'
 
-function loadProgress(): TaskProgress {
+export function loadLocalProgress(): TaskProgress {
   if (typeof window === 'undefined') return {}
   try {
     const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? '{}') as Record<
@@ -34,12 +34,37 @@ function loadProgress(): TaskProgress {
   }
 }
 
-function saveProgress(progress: TaskProgress) {
+function saveLocalProgress(progress: TaskProgress) {
   localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress))
 }
 
-export function useWorkflowStore(template: WorkflowTemplate, context: UserContext) {
-  const [progress, setProgress] = useState<TaskProgress>(() => loadProgress())
+async function saveRemoteProgress(templateKey: string, progress: TaskProgress) {
+  try {
+    const res = await fetch('/api/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ templateKey, progress }),
+    })
+    if (!res.ok) {
+      const text = await res.text()
+      console.error(`[BWE] progress sync failed ${res.status}:`, text)
+    }
+  } catch (err) {
+    console.error('[BWE] progress sync error:', err)
+  }
+}
+
+export function useWorkflowStore(
+  template: WorkflowTemplate,
+  context: UserContext,
+  initialProgress?: TaskProgress,
+  templateKey?: string
+) {
+  const [progress, setProgress] = useState<TaskProgress>(
+    () => initialProgress ?? loadLocalProgress()
+  )
+  // Track whether we're syncing to the cloud
+  const isSyncing = useRef(false)
 
   const workflow: ResolvedWorkflow = resolveWorkflow(template, context, progress)
 
@@ -47,11 +72,15 @@ export function useWorkflowStore(template: WorkflowTemplate, context: UserContex
     (taskId: string, patch: { status?: TaskStatus; skipped?: boolean; userOrder?: number }) => {
       setProgress((prev) => {
         const next = { ...prev, [taskId]: { ...prev[taskId], ...patch } }
-        saveProgress(next)
+        saveLocalProgress(next)
+        if (templateKey) {
+          // Fire-and-forget cloud sync
+          saveRemoteProgress(templateKey, next)
+        }
         return next
       })
     },
-    []
+    [templateKey]
   )
 
   function setTaskStatus(taskId: string, status: TaskStatus) {
@@ -90,7 +119,7 @@ export function useWorkflowStore(template: WorkflowTemplate, context: UserContex
     localStorage.removeItem(PROGRESS_KEY)
   }
 
-  return { workflow, setTaskStatus, skipTask, unskipTask, reorderTask, resetProgress }
+  return { workflow, setTaskStatus, skipTask, unskipTask, reorderTask, resetProgress, isSyncing }
 }
 
 export type WorkflowStore = ReturnType<typeof useWorkflowStore>
