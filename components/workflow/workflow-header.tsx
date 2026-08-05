@@ -1,8 +1,10 @@
 'use client'
 
+import { useState } from 'react'
 import { useAuth, UserButton, SignInButton } from '@clerk/nextjs'
 import type { ResolvedWorkflow } from '@/lib/engine/types'
 import { formatCost } from '@/lib/format'
+import { CostTracker } from './cost-tracker'
 
 interface WorkflowHeaderProps {
   workflow: ResolvedWorkflow
@@ -11,6 +13,7 @@ interface WorkflowHeaderProps {
 
 export function WorkflowHeader({ workflow, onReset }: WorkflowHeaderProps) {
   const { isSignedIn } = useAuth()
+  const [costOpen, setCostOpen] = useState(false)
   const { tasks, totalEstimatedCost, completedCost } = workflow
   const total = tasks.length
   const done = tasks.filter((t) => t.status === 'completed').length
@@ -62,16 +65,21 @@ export function WorkflowHeader({ workflow, onReset }: WorkflowHeaderProps) {
         </div>
       </div>
 
-      {/* Cost summary */}
+      {/* Cost summary — click to open tracker */}
       {totalEstimatedCost > 0 && (
-        <div className="flex gap-4 rounded-lg border bg-card px-4 py-3 text-sm">
+        <button
+          onClick={() => setCostOpen(true)}
+          className="flex w-full gap-4 rounded-lg border bg-card px-4 py-3 text-sm hover:bg-muted/50 transition-colors text-left"
+        >
           <CostItem label="Total estimated" value={formatCost(totalEstimatedCost)} />
           <div className="w-px bg-border" />
           <CostItem label="Spent so far" value={formatCost(completedCost)} />
           <div className="w-px bg-border" />
           <CostItem label="Remaining" value={formatCost(totalEstimatedCost - completedCost)} />
-        </div>
+        </button>
       )}
+
+      <CostTracker open={costOpen} onClose={() => setCostOpen(false)} workflow={workflow} />
     </div>
   )
 }

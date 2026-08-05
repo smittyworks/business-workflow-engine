@@ -8,6 +8,7 @@ const COLOR_THEMES = [
   { id: 'blue', label: 'Blue' },
   { id: 'emerald', label: 'Emerald' },
   { id: 'violet', label: 'Violet' },
+  { id: 'polaris', label: 'Polaris' },
 ] as const
 
 type ColorTheme = (typeof COLOR_THEMES)[number]['id']
