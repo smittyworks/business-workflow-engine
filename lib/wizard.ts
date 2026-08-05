@@ -93,6 +93,17 @@ export const BUSINESS_STRUCTURES: { value: BusinessStructure; label: string; des
     },
   ]
 
+// Map of available templates: "industry|STATE" → true
+// Used by the wizard to show which combinations have a template ready.
+export const AVAILABLE_TEMPLATES: Record<string, true> = {
+  'Mobile Notary|CA': true,
+  'Pressure Washing|TX': true,
+}
+
+export function hasTemplate(industry: string, state: string): boolean {
+  return AVAILABLE_TEMPLATES[`${industry}|${state}`] === true
+}
+
 export const WIZARD_STORAGE_KEY = 'bwe-wizard-answers'
 
 export function wizardAnswersToUserContext(answers: WizardAnswers): UserContext {
