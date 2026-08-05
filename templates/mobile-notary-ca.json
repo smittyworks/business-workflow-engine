@@ -2,10 +2,19 @@
   "id": "mobile-notary-ca",
   "industry": "Mobile Notary",
   "state": "CA",
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "phases": [
+    { "id": "foundation", "title": "Foundation", "description": "Name your business and get your online presence started" },
+    { "id": "credentials", "title": "Credentials", "description": "Complete California's notary licensing process" },
+    { "id": "legal-finance", "title": "Legal & Finance", "description": "Business structure, banking, and local licenses" },
+    { "id": "supplies", "title": "Supplies", "description": "Everything you need to perform notarizations" },
+    { "id": "online-presence", "title": "Online Presence", "description": "Get found by clients searching for a notary" },
+    { "id": "get-clients", "title": "Get Clients", "description": "Build your client pipeline and start earning" }
+  ],
   "tasks": [
     {
       "id": "choose-business-name",
+      "phase": "foundation",
       "title": "Choose a business name",
       "required": true,
       "skippable": false,
@@ -15,10 +24,7 @@
       "description": "Decide on the name you will operate under. As a sole proprietor you can use your legal name (no filing required) or a DBA like 'Smith Mobile Notary.'",
       "why": "Your business name anchors everything — your domain, your Google listing, your marketing. Pick something searchable and professional. If you use anything other than your own legal name, you will need to file a Fictitious Business Name.",
       "links": [
-        {
-          "label": "California SOS — Business Name Search",
-          "url": "https://bizfileonline.sos.ca.gov/search/business"
-        }
+        { "label": "California SOS — Business Name Search", "url": "https://bizfileonline.sos.ca.gov/search/business" }
       ],
       "notes": [
         "Avoid names that imply you are an attorney or law firm — this is prohibited for notaries.",
@@ -44,6 +50,7 @@
     },
     {
       "id": "register-domain",
+      "phase": "foundation",
       "title": "Register a domain name",
       "required": true,
       "skippable": false,
@@ -64,7 +71,607 @@
       ]
     },
     {
+      "id": "order-business-cards",
+      "phase": "foundation",
+      "title": "Order business cards",
+      "required": false,
+      "skippable": true,
+      "reorderable": true,
+      "estimatedCost": 25,
+      "estimatedTime": "30 minutes to design; 3–5 days to arrive",
+      "dependsOn": ["choose-business-name"],
+      "description": "Order professional business cards with your name, phone number, website, and services.",
+      "why": "Every appointment is a referral opportunity. Handing a client your card takes 5 seconds and can generate $100+ in future business. Many clients keep the card and call again months later.",
+      "links": [
+        { "label": "Vistaprint", "url": "https://www.vistaprint.com" },
+        { "label": "Canva (design)", "url": "https://www.canva.com" }
+      ],
+      "notes": [
+        "Include: your name, phone, website, and 'California Notary Public'.",
+        "Consider adding your commission expiration year so clients know you're active.",
+        "Vistaprint regularly has deals — 500 cards for under $25.",
+        "Keep a stack in your field kit and your car at all times."
+      ]
+    },
+    {
+      "id": "take-notary-course",
+      "phase": "credentials",
+      "title": "Complete California Notary Public course",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 90,
+      "estimatedTime": "6 hours (state-mandated)",
+      "description": "California requires all first-time notary applicants to complete a 6-hour approved education course before sitting the exam.",
+      "why": "This is a legal prerequisite — you cannot sit the state exam without proof of course completion. The course covers California notary law, proper journal entries, acceptable ID, and common errors.",
+      "links": [
+        { "label": "NNA — California Notary Course", "url": "https://www.nationalnotary.org/california/notary-training" },
+        { "label": "California SOS — Approved Course Providers", "url": "https://www.sos.ca.gov/notary/approved-course-providers" }
+      ],
+      "notes": [
+        "The NNA course (~$90) is the most widely used and includes study materials.",
+        "Some providers offer the course online; others are in-person. Online is fine.",
+        "Keep your completion certificate — you submit it with your exam application."
+      ]
+    },
+    {
+      "id": "live-scan",
+      "phase": "credentials",
+      "title": "Complete Live Scan fingerprinting",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 70,
+      "estimatedTime": "30 minutes",
+      "description": "California requires a background check via Live Scan fingerprinting, submitted directly to the Department of Justice and FBI. This runs concurrently with your exam application.",
+      "why": "The Secretary of State will not issue your commission until the background check clears. Starting it early prevents delays — it can take 2–6 weeks to process.",
+      "links": [
+        { "label": "California SOS — Live Scan Info", "url": "https://www.sos.ca.gov/notary/live-scan" },
+        { "label": "Find a Live Scan Location", "url": "https://oag.ca.gov/fingerprints/locations" }
+      ],
+      "notes": [
+        "Bring the Applicant Submission Form (BCIA 8016) — download it from the SOS website first.",
+        "Total cost: ~$49 DOJ fee + ~$17 rolling fee at the Live Scan location.",
+        "UPS Stores and many police departments offer Live Scan."
+      ]
+    },
+    {
+      "id": "pass-state-exam",
+      "phase": "credentials",
+      "title": "Pass the California Notary Public exam",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 40,
+      "estimatedTime": "1–2 hours at test center",
+      "dependsOn": ["take-notary-course"],
+      "description": "Register and pass the proctored state exam at an approved testing center. The exam is 45 questions; you need 70% to pass.",
+      "why": "Passing the exam is required to receive your commission from the Secretary of State. It tests California notary law and proper procedure.",
+      "links": [
+        { "label": "Schedule Exam — Applicant Insight", "url": "https://www.applicantinsight.com/notary" },
+        { "label": "California SOS — Exam Information", "url": "https://www.sos.ca.gov/notary/notary-exam" }
+      ],
+      "notes": [
+        "Exam fee is $40, paid to Applicant Insight when scheduling.",
+        "You can reschedule or retake if needed — there is no limit on retakes.",
+        "Study the NNA flash cards or the California Notary Law Primer.",
+        "Bring a valid government-issued photo ID to the test center."
+      ]
+    },
+    {
+      "id": "submit-sos-application",
+      "phase": "credentials",
+      "title": "Submit notary commission application to Secretary of State",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 40,
+      "estimatedTime": "30 minutes",
+      "dependsOn": ["pass-state-exam", "live-scan"],
+      "stateModel": {
+        "states": ["not_started", "in_progress", "waiting", "completed"],
+        "waitLabel": "Waiting for SOS processing"
+      },
+      "description": "Submit the official Notary Public Application to the California Secretary of State along with your exam results and course completion certificate.",
+      "why": "This is the formal application step that kicks off the SOS review and commission issuance. Without it, nothing moves forward.",
+      "links": [
+        { "label": "California SOS — Notary Public Application", "url": "https://www.sos.ca.gov/notary/apply-notary-public" }
+      ],
+      "notes": [
+        "Application fee is $40.",
+        "Commission issuance typically takes 6–10 weeks after the background check clears.",
+        "You will receive your commission certificate by mail."
+      ]
+    },
+    {
+      "id": "receive-commission",
+      "phase": "credentials",
+      "title": "Receive your Notary Public commission",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 0,
+      "estimatedTime": "6–10 weeks (waiting period)",
+      "dependsOn": ["submit-sos-application"],
+      "stateModel": {
+        "states": ["not_started", "waiting", "completed"],
+        "waitLabel": "Waiting for commission in the mail"
+      },
+      "description": "Wait for the Secretary of State to issue your official commission certificate by mail. This is the legal authorization to act as a California notary.",
+      "why": "You cannot legally perform notarial acts until you hold a valid commission. Everything that follows — bond, seal, clients — depends on this.",
+      "links": [
+        { "label": "Check Application Status", "url": "https://www.sos.ca.gov/notary/check-status" }
+      ],
+      "notes": [
+        "Your commission is valid for 4 years.",
+        "Once received, you have 30 days to file your oath of office and bond with the county clerk.",
+        "Your commission number will be printed on your official seal."
+      ]
+    },
+    {
+      "id": "get-notary-bond",
+      "phase": "credentials",
+      "title": "Purchase a $15,000 Notary Bond",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 38,
+      "estimatedTime": "30 minutes",
+      "dependsOn": ["receive-commission"],
+      "description": "California requires every notary to hold a $15,000 surety bond for the duration of their 4-year commission. The bond protects the public — not you — against errors.",
+      "why": "Without filing your bond with the county clerk you are not legally authorized to notarize. The clerk won't process your oath of office without it.",
+      "links": [
+        { "label": "NNA — Notary Bond", "url": "https://www.nationalnotary.org/notary-bond" },
+        { "label": "Notary Rotary — Bond Options", "url": "https://www.notaryrotary.com" }
+      ],
+      "notes": [
+        "A $15,000 bond costs ~$38 for 4 years — it is very cheap because your personal liability is not capped by the bond.",
+        "Buy the bond before visiting the county clerk; you'll hand them the original.",
+        "The NNA bundles the bond with E&O insurance — worth considering."
+      ]
+    },
+    {
+      "id": "file-oath-and-bond",
+      "phase": "credentials",
+      "title": "File oath of office and bond with county clerk",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 30,
+      "estimatedTime": "1–2 hours (including travel)",
+      "dependsOn": ["receive-commission", "get-notary-bond"],
+      "description": "Bring your commission certificate and surety bond to the county clerk's office to take your oath of office and file both documents. In Murrieta, this is the Riverside County Clerk.",
+      "why": "California law requires this within 30 days of receiving your commission. Missing this deadline voids your commission and requires you to start over.",
+      "links": [
+        { "label": "Riverside County Clerk — Notary Oath", "url": "https://www.countyofriverside.us/government/departments-and-offices/assessor-county-clerk-recorder/notary-public" }
+      ],
+      "notes": [
+        "Bring: commission certificate (original), original bond, government ID, and filing fee (~$30).",
+        "The clerk will administer the oath on the spot and stamp your bond.",
+        "Request a certified copy of your filed bond for your records.",
+        "After filing, you are legally authorized to perform notarial acts."
+      ],
+      "ai": {
+        "commonQuestions": [
+          "Where exactly do I go in Riverside County?",
+          "What if I miss the 30-day deadline?",
+          "Do I need an appointment?"
+        ],
+        "commonMistakes": [
+          "Bringing a photocopy of the bond instead of the original",
+          "Missing the 30-day window — this voids the commission entirely",
+          "Not requesting a certified copy of the filed bond for your records"
+        ],
+        "tips": [
+          "Go first thing in the morning — county clerk lines can be long",
+          "Call ahead to confirm hours and whether appointments are needed",
+          "Bring a check or cash — some county offices don't accept cards"
+        ]
+      }
+    },
+    {
+      "id": "get-eo-insurance",
+      "phase": "credentials",
+      "title": "Get Errors & Omissions (E&O) Insurance",
+      "required": false,
+      "skippable": true,
+      "reorderable": false,
+      "estimatedCost": 65,
+      "estimatedTime": "30 minutes",
+      "dependsOn": ["receive-commission"],
+      "description": "E&O insurance protects you personally if a notarization error causes financial harm to a client. Unlike the bond, E&O pays your legal defense costs.",
+      "why": "Your $15,000 bond protects the public, but if a claim is paid out against the bond, the surety company can come after you personally. E&O covers your liability. Essential if you plan to do loan signings.",
+      "links": [
+        { "label": "NNA — E&O Insurance", "url": "https://www.nationalnotary.org/errors-omissions-insurance" }
+      ],
+      "notes": [
+        "NNA offers $25,000 E&O for ~$65/year. Bundle with bond for a discount.",
+        "If you do loan signings, many title companies require proof of E&O before assigning jobs."
+      ]
+    },
+    {
+      "id": "articles-of-organization",
+      "phase": "legal-finance",
+      "title": "File Articles of Organization with California SOS",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 70,
+      "estimatedTime": "1 hour",
+      "dependsOn": ["choose-business-name"],
+      "conditions": [
+        { "field": "businessStructure", "operator": "eq", "value": "llc" }
+      ],
+      "description": "File Form LLC-1 with the California Secretary of State to officially form your LLC.",
+      "why": "This is the legal document that creates your LLC and separates your personal assets from business liability.",
+      "links": [
+        { "label": "California SOS — LLC Formation", "url": "https://bizfileonline.sos.ca.gov" }
+      ],
+      "notes": [
+        "Filing fee is $70. Online filing is fastest.",
+        "Your LLC name must include 'LLC' or 'Limited Liability Company.'",
+        "California also charges an $800/year minimum franchise tax starting in year two."
+      ]
+    },
+    {
+      "id": "operating-agreement",
+      "phase": "legal-finance",
+      "title": "Draft an LLC Operating Agreement",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 0,
+      "estimatedTime": "1–2 hours",
+      "dependsOn": ["articles-of-organization"],
+      "conditions": [
+        { "field": "businessStructure", "operator": "eq", "value": "llc" }
+      ],
+      "description": "Create an operating agreement that defines ownership, management, and operating rules for your LLC. California law requires one even for single-member LLCs.",
+      "why": "Without an operating agreement, a court may disregard your LLC status and hold you personally liable. It also clarifies how the business is run.",
+      "links": [
+        { "label": "California SOS — Business Forms", "url": "https://www.sos.ca.gov/business-programs/business-entities/forms" }
+      ],
+      "notes": [
+        "A basic single-member LLC operating agreement can be drafted for free using online templates.",
+        "You do not file this with the state — keep it in your records.",
+        "If you have a business bank account, the bank may ask for a copy."
+      ]
+    },
+    {
+      "id": "statement-of-information",
+      "phase": "legal-finance",
+      "title": "File Statement of Information with California SOS",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 20,
+      "estimatedTime": "20 minutes",
+      "dependsOn": ["articles-of-organization"],
+      "conditions": [
+        { "field": "businessStructure", "operator": "eq", "value": "llc" }
+      ],
+      "stateModel": {
+        "states": ["not_started", "in_progress", "waiting", "completed", "expired"],
+        "waitLabel": "Waiting for SOS confirmation"
+      },
+      "description": "File Form LLC-12 with the Secretary of State within 90 days of formation, then every 2 years after that.",
+      "why": "This is a required filing that keeps your LLC in good standing. Failure to file results in penalties and eventually suspension.",
+      "links": [
+        { "label": "File Statement of Information", "url": "https://bizfileonline.sos.ca.gov" }
+      ],
+      "notes": [
+        "Filing fee is $20.",
+        "You must file again every 2 years — set a reminder.",
+        "File online at BizFile for the fastest processing."
+      ]
+    },
+    {
+      "id": "file-fbn",
+      "phase": "legal-finance",
+      "title": "File a Fictitious Business Name (DBA)",
+      "required": false,
+      "skippable": true,
+      "reorderable": false,
+      "estimatedCost": 35,
+      "estimatedTime": "1 hour",
+      "dependsOn": ["choose-business-name"],
+      "conditions": [
+        { "field": "businessStructure", "operator": "eq", "value": "sole_proprietor" }
+      ],
+      "stateModel": {
+        "states": ["not_started", "in_progress", "waiting", "completed"],
+        "waitLabel": "Waiting for county clerk acceptance"
+      },
+      "description": "If you are a sole proprietor operating under any name other than your own legal name, you must file a Fictitious Business Name (FBN) statement with the Riverside County Clerk.",
+      "why": "Operating under a business name without filing an FBN is illegal in California. It also prevents you from opening a business bank account under that name.",
+      "links": [
+        { "label": "Riverside County — FBN Filing", "url": "https://www.countyofriverside.us/government/departments-and-offices/assessor-county-clerk-recorder/fictitious-business-name" }
+      ],
+      "notes": [
+        "Filing fee varies by county; Riverside County is ~$35 for the first name.",
+        "You can file in person or by mail.",
+        "After filing, you must publish a newspaper notice — see the next task.",
+        "Skip this task if you plan to operate under your full legal name."
+      ]
+    },
+    {
+      "id": "publish-fbn-notice",
+      "phase": "legal-finance",
+      "title": "Publish Fictitious Business Name notice in a newspaper",
+      "required": false,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 55,
+      "estimatedTime": "4 weeks (publishing period)",
+      "dependsOn": ["file-fbn"],
+      "conditions": [
+        { "field": "businessStructure", "operator": "eq", "value": "sole_proprietor" }
+      ],
+      "stateModel": {
+        "states": ["not_started", "waiting", "completed"],
+        "waitLabel": "Publication in progress (4 weeks)"
+      },
+      "description": "California law requires you to publish your FBN in a general-circulation newspaper in the county within 30 days of filing, once per week for 4 consecutive weeks.",
+      "why": "The publication is a legal requirement to make your FBN valid. Without it, the filing is not complete and you cannot use the business name legally.",
+      "links": [
+        { "label": "Anza Valley Outlook (Murrieta area)", "url": "https://www.anzavalleyoutlook.com" },
+        { "label": "Riverside County Adjudicated Papers List", "url": "https://www.countyofriverside.us/government/departments-and-offices/assessor-county-clerk-recorder/fictitious-business-name" }
+      ],
+      "notes": [
+        "Cost is typically $40–$75 depending on the newspaper.",
+        "The newspaper handles the proof of publication — they send you an affidavit after 4 weeks.",
+        "File the completed affidavit with the county clerk to complete the process."
+      ]
+    },
+    {
+      "id": "apply-business-license",
+      "phase": "legal-finance",
+      "title": "Apply for a city business license",
+      "required": true,
+      "skippable": true,
+      "reorderable": true,
+      "estimatedCost": 50,
+      "estimatedTime": "1 hour",
+      "dependsOn": ["choose-business-name"],
+      "stateModel": {
+        "states": ["not_started", "in_progress", "waiting", "completed", "expired"],
+        "waitLabel": "Waiting for city approval"
+      },
+      "description": "Many California cities require a business license even for home-based sole proprietors. Requirements and fees vary by city.",
+      "why": "Operating without a required business license can result in fines. It also lends legitimacy when clients or signing services ask for your business credentials.",
+      "links": [
+        { "label": "City of Murrieta — Business License", "url": "https://www.murrietaca.gov/services/business-license" },
+        { "label": "City of Temecula — Business License", "url": "https://temeculaca.gov/336/Business-License" }
+      ],
+      "notes": [
+        "If you live in an unincorporated area (e.g., Winchester, Wildomar), check Riverside County instead.",
+        "Murrieta business license: ~$40–100/year depending on revenue.",
+        "Temecula business license: ~$50/year.",
+        "Skip this task only if you have confirmed your jurisdiction does not require one.",
+        "Business licenses typically renew annually — set a reminder."
+      ],
+      "ai": {
+        "commonQuestions": [
+          "Do I need a license if I work from home?",
+          "What if I serve multiple cities?",
+          "What happens if I skip this?"
+        ],
+        "commonMistakes": [
+          "Assuming home-based businesses don't need a license — most cities require one regardless",
+          "Getting a license only for the city you live in — you may need one for cities you regularly work in",
+          "Missing the annual renewal — operating on an expired license is the same as no license"
+        ],
+        "tips": [
+          "Call the city business license office before applying — they'll tell you exactly what's required",
+          "If you're in an unincorporated area, call Riverside County instead of a city",
+          "Some cities offer a home occupation permit instead of a standard business license — ask"
+        ]
+      }
+    },
+    {
+      "id": "open-bank-account",
+      "phase": "legal-finance",
+      "title": "Open a business bank account",
+      "required": true,
+      "skippable": false,
+      "reorderable": true,
+      "estimatedCost": 0,
+      "estimatedTime": "1–2 hours",
+      "dependsOn": ["choose-business-name"],
+      "description": "Open a dedicated checking account for your notary business. Keep business income and expenses completely separate from personal finances.",
+      "why": "Commingling personal and business funds is the #1 bookkeeping mistake. A separate account makes taxes straightforward, supports your LLC status, and is required to accept business payments professionally.",
+      "links": [
+        { "label": "Relay (recommended, no fees)", "url": "https://relayfi.com" },
+        { "label": "Chase Business Checking", "url": "https://www.chase.com/business/banking/checking" }
+      ],
+      "notes": [
+        "Relay is free and excellent for sole proprietors and LLCs.",
+        "You will need your FBN filing (sole prop) or Articles of Organization (LLC) to open the account.",
+        "Some banks require a minimum deposit; Relay does not."
+      ]
+    },
+    {
+      "id": "setup-payment-processing",
+      "phase": "legal-finance",
+      "title": "Set up payment processing (Square or Stripe)",
+      "required": false,
+      "skippable": true,
+      "reorderable": true,
+      "estimatedCost": 0,
+      "estimatedTime": "30 minutes",
+      "dependsOn": ["open-bank-account"],
+      "conditions": [
+        { "field": "acceptsCreditCards", "operator": "eq", "value": true }
+      ],
+      "description": "Set up Square or Stripe to accept credit card payments from clients. Square includes a free card reader; Stripe is better for invoicing and online payments.",
+      "why": "Many clients prefer to pay by card. Offering card payments increases your close rate and makes you look more professional than cash-only competitors.",
+      "links": [
+        { "label": "Square", "url": "https://squareup.com" },
+        { "label": "Stripe", "url": "https://stripe.com" }
+      ],
+      "notes": [
+        "Square: 2.6% + $0.10 per tap/swipe. Free card reader included.",
+        "Stripe: 2.9% + $0.30 per transaction. Better for remote/online invoicing.",
+        "Both connect directly to your business bank account.",
+        "You can use both — Square at appointments, Stripe for invoice links."
+      ]
+    },
+    {
+      "id": "setup-accounting",
+      "phase": "legal-finance",
+      "title": "Set up accounting and mileage tracking",
+      "required": false,
+      "skippable": true,
+      "reorderable": true,
+      "estimatedCost": 0,
+      "estimatedTime": "1 hour",
+      "dependsOn": ["open-bank-account"],
+      "description": "Set up a simple system to track income and expenses. Even a spreadsheet beats nothing. Start tracking mileage immediately — it is your largest deduction.",
+      "why": "Tracking mileage, supplies, and fees from day one saves significant money at tax time. Mobile notaries have many deductible expenses: mileage, seal, journal, supplies, marketing, education.",
+      "links": [
+        { "label": "Wave (free)", "url": "https://www.waveapps.com" },
+        { "label": "MileIQ (mileage tracking)", "url": "https://www.mileiq.com" },
+        { "label": "QuickBooks Self-Employed", "url": "https://quickbooks.intuit.com/self-employed" }
+      ],
+      "notes": [
+        "Wave is completely free and sufficient for most solo notaries.",
+        "Track mileage from day one — the IRS standard mileage deduction is significant.",
+        "Key deductions: mileage, notary supplies, training, NNA membership, E&O insurance, marketing costs.",
+        "MileIQ automatically logs trips using your phone's GPS — well worth the subscription."
+      ]
+    },
+    {
+      "id": "order-notary-seal",
+      "phase": "supplies",
+      "title": "Order your official notary seal",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 35,
+      "estimatedTime": "5 minutes to order; 3–5 business days to arrive",
+      "dependsOn": ["receive-commission"],
+      "description": "Order your official California notary rubber stamp (inked seal). California law requires the seal to include your name, commission number, county, and expiration date.",
+      "why": "You legally cannot complete a notarization without affixing your seal. Every document you notarize requires it.",
+      "links": [
+        { "label": "NNA — Notary Stamps", "url": "https://www.nationalnotary.org/notary-supplies/stamps-seals" },
+        { "label": "Notary Rotary — Stamps", "url": "https://www.notaryrotary.com/supplies" }
+      ],
+      "notes": [
+        "Order immediately after receiving your commission — don't wait.",
+        "Get a high-quality ink stamp ($25–$45). Cheap stamps leave illegible impressions.",
+        "California requires a rectangular stamp (not embosser) for most documents.",
+        "Consider ordering two stamps in case one runs out of ink mid-assignment."
+      ]
+    },
+    {
+      "id": "order-notary-journal",
+      "phase": "supplies",
+      "title": "Purchase a notary journal",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 22,
+      "estimatedTime": "5 minutes to order",
+      "dependsOn": ["receive-commission"],
+      "description": "California requires notaries to maintain a sequential journal of every notarial act performed. Purchase an official bound notary journal.",
+      "why": "Keeping a journal is required by California law (Government Code §8206). It is your legal record and your best defense if a notarization is ever challenged.",
+      "links": [
+        { "label": "NNA — Notary Journals", "url": "https://www.nationalnotary.org/notary-supplies/journals" }
+      ],
+      "notes": [
+        "Use a sewn-bound journal — California does not allow loose-leaf or spiral-bound.",
+        "Never remove pages or use white-out. Draw a line through blank entries.",
+        "Journals must be kept for 10 years after the last entry."
+      ]
+    },
+    {
+      "id": "order-thumbprint-pad",
+      "phase": "supplies",
+      "title": "Order a thumbprint pad",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 12,
+      "estimatedTime": "5 minutes to order",
+      "dependsOn": ["receive-commission"],
+      "description": "Purchase an archival-quality inkless thumbprint pad for your notary kit.",
+      "why": "California law requires notaries to take a right thumbprint for deed transfers and power of attorney documents. An inkless pad leaves a clean, legible print without staining documents.",
+      "links": [
+        { "label": "NNA — Thumbprint Pads", "url": "https://www.nationalnotary.org/notary-supplies/thumbprint-pads" }
+      ],
+      "notes": [
+        "Use an inkless (latent) pad — ink pads can smear and stain documents.",
+        "Required by law for grant deeds, quitclaim deeds, and power of attorney documents.",
+        "Keep a spare — they wear out faster than you expect."
+      ]
+    },
+    {
+      "id": "order-loose-certificates",
+      "phase": "supplies",
+      "title": "Order loose notarial certificates",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 15,
+      "estimatedTime": "5 minutes to order",
+      "dependsOn": ["receive-commission"],
+      "description": "Stock acknowledgment and jurat certificate forms to attach when a document does not include its own notarial wording.",
+      "why": "Many clients present documents with no notarial wording printed on them. You cannot add wording to the document itself — you must attach a loose certificate. Without these, you cannot complete the notarization.",
+      "links": [
+        { "label": "NNA — Notary Certificates", "url": "https://www.nationalnotary.org/notary-supplies/certificates" }
+      ],
+      "notes": [
+        "Stock both acknowledgment and jurat forms — they are used for different document types.",
+        "Certificates must include your name, county, commission expiration date, and commission number.",
+        "Order pre-printed California-compliant forms — do not use generic ones from other states."
+      ]
+    },
+    {
+      "id": "assemble-field-kit",
+      "phase": "supplies",
+      "title": "Assemble your mobile notary field kit",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 75,
+      "estimatedTime": "1–2 hours",
+      "dependsOn": ["receive-commission"],
+      "description": "Assemble a professional kit you bring to every appointment: clipboard, quality pens, stapler, business cards, receipt book, portable phone charger, and a messenger bag or briefcase.",
+      "why": "A complete, organized field kit is what separates professionals from amateurs. Clients notice when you arrive prepared. Missing a pen or stapler at a loan signing is not acceptable.",
+      "links": [
+        { "label": "NNA — Notary Supply Kits", "url": "https://www.nationalnotary.org/notary-supplies" }
+      ],
+      "notes": [
+        "Clipboard: essential for signings at kitchen tables or hospitals where there's no flat surface.",
+        "Pens: bring multiple black ballpoint pens — most lenders require black ink.",
+        "Stapler: loan packages have many loose pages that need to be bound.",
+        "Business cards: hand one to every client — referrals are your best marketing.",
+        "Receipt book: for documenting cash and check payments.",
+        "Portable charger: your phone is your GPS and your camera — keep it charged.",
+        "Bag: a professional messenger bag or briefcase signals competence."
+      ],
+      "ai": {
+        "commonQuestions": [
+          "What's the most important thing to have in my kit?",
+          "Do I really need a stapler?",
+          "What kind of bag should I use?"
+        ],
+        "commonMistakes": [
+          "Showing up without enough pens — bring at least 4",
+          "Using a backpack instead of a professional bag — first impressions matter",
+          "No portable charger — dead phone means no GPS to the next appointment",
+          "Forgetting receipt book — clients paying cash need documentation"
+        ],
+        "tips": [
+          "Keep a pre-packed kit in your car so you're always ready",
+          "Blue ink pen for your own use (distinguishes your signature from client signatures), black for clients",
+          "Add a small flashlight for hospital parking garages and poor lighting"
+        ]
+      }
+    },
+    {
       "id": "build-website",
+      "phase": "online-presence",
       "title": "Build your business website",
       "required": true,
       "skippable": false,
@@ -105,6 +712,7 @@
     },
     {
       "id": "setup-google-business",
+      "phase": "online-presence",
       "title": "Create and verify Google Business Profile",
       "required": true,
       "skippable": false,
@@ -119,10 +727,7 @@
       "description": "Create a Google Business Profile for your notary business. This is how clients find you on Google Maps and in local search results.",
       "why": "Google Business Profile is the single highest-ROI marketing action a local business can take. It is free and drives a significant portion of local leads. Set it up before your commission so it has time to accumulate reviews and ranking signals.",
       "links": [
-        {
-          "label": "Google Business Profile",
-          "url": "https://business.google.com"
-        }
+        { "label": "Google Business Profile", "url": "https://business.google.com" }
       ],
       "notes": [
         "Choose 'Notary Public' as your primary category.",
@@ -152,706 +757,112 @@
       }
     },
     {
-      "id": "take-notary-course",
-      "title": "Complete California Notary Public course",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 90,
-      "estimatedTime": "6 hours (state-mandated)",
-      "description": "California requires all first-time notary applicants to complete a 6-hour approved education course before sitting the exam.",
-      "why": "This is a legal prerequisite — you cannot sit the state exam without proof of course completion. The course covers California notary law, proper journal entries, acceptable ID, and common errors.",
-      "links": [
-        {
-          "label": "NNA — California Notary Course",
-          "url": "https://www.nationalnotary.org/california/notary-training"
-        },
-        {
-          "label": "California SOS — Approved Course Providers",
-          "url": "https://www.sos.ca.gov/notary/approved-course-providers"
-        }
-      ],
-      "notes": [
-        "The NNA course (~$90) is the most widely used and includes study materials.",
-        "Some providers offer the course online; others are in-person. Online is fine.",
-        "Keep your completion certificate — you submit it with your exam application."
-      ]
-    },
-    {
-      "id": "live-scan",
-      "title": "Complete Live Scan fingerprinting",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 70,
-      "estimatedTime": "30 minutes",
-      "description": "California requires a background check via Live Scan fingerprinting, submitted directly to the Department of Justice and FBI. This runs concurrently with your exam application.",
-      "why": "The Secretary of State will not issue your commission until the background check clears. Starting it early prevents delays — it can take 2–6 weeks to process.",
-      "links": [
-        {
-          "label": "California SOS — Live Scan Info",
-          "url": "https://www.sos.ca.gov/notary/live-scan"
-        },
-        {
-          "label": "Find a Live Scan Location",
-          "url": "https://oag.ca.gov/fingerprints/locations"
-        }
-      ],
-      "notes": [
-        "Bring the Applicant Submission Form (BCIA 8016) — download it from the SOS website first.",
-        "Total cost: ~$49 DOJ fee + ~$17 rolling fee at the Live Scan location.",
-        "UPS Stores and many police departments offer Live Scan."
-      ]
-    },
-    {
-      "id": "pass-state-exam",
-      "title": "Pass the California Notary Public exam",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 40,
-      "estimatedTime": "1–2 hours at test center",
-      "dependsOn": ["take-notary-course"],
-      "description": "Register and pass the proctored state exam at an approved testing center. The exam is 45 questions; you need 70% to pass.",
-      "why": "Passing the exam is required to receive your commission from the Secretary of State. It tests California notary law and proper procedure.",
-      "links": [
-        {
-          "label": "Schedule Exam — Applicant Insight",
-          "url": "https://www.applicantinsight.com/notary"
-        },
-        {
-          "label": "California SOS — Exam Information",
-          "url": "https://www.sos.ca.gov/notary/notary-exam"
-        }
-      ],
-      "notes": [
-        "Exam fee is $40, paid to Applicant Insight when scheduling.",
-        "You can reschedule or retake if needed — there is no limit on retakes.",
-        "Study the NNA flash cards or the California Notary Law Primer.",
-        "Bring a valid government-issued photo ID to the test center."
-      ]
-    },
-    {
-      "id": "submit-sos-application",
-      "title": "Submit notary commission application to Secretary of State",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 40,
-      "estimatedTime": "30 minutes",
-      "dependsOn": ["pass-state-exam", "live-scan"],
-      "stateModel": {
-        "states": ["not_started", "in_progress", "waiting", "completed"],
-        "waitLabel": "Waiting for SOS processing"
-      },
-      "description": "Submit the official Notary Public Application to the California Secretary of State along with your exam results and course completion certificate.",
-      "why": "This is the formal application step that kicks off the SOS review and commission issuance. Without it, nothing moves forward.",
-      "links": [
-        {
-          "label": "California SOS — Notary Public Application",
-          "url": "https://www.sos.ca.gov/notary/apply-notary-public"
-        }
-      ],
-      "notes": [
-        "Application fee is $40.",
-        "Commission issuance typically takes 6–10 weeks after the background check clears.",
-        "You will receive your commission certificate by mail."
-      ]
-    },
-    {
-      "id": "receive-commission",
-      "title": "Receive your Notary Public commission",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 0,
-      "estimatedTime": "6–10 weeks (waiting period)",
-      "dependsOn": ["submit-sos-application"],
-      "stateModel": {
-        "states": ["not_started", "waiting", "completed"],
-        "waitLabel": "Waiting for commission in the mail"
-      },
-      "description": "Wait for the Secretary of State to issue your official commission certificate by mail. This is the legal authorization to act as a California notary.",
-      "why": "You cannot legally perform notarial acts until you hold a valid commission. Everything that follows — bond, seal, clients — depends on this.",
-      "links": [
-        {
-          "label": "Check Application Status",
-          "url": "https://www.sos.ca.gov/notary/check-status"
-        }
-      ],
-      "notes": [
-        "Your commission is valid for 4 years.",
-        "Once received, you have 30 days to file your oath of office and bond with the county clerk.",
-        "Your commission number will be printed on your official seal."
-      ]
-    },
-    {
-      "id": "get-notary-bond",
-      "title": "Purchase a $15,000 Notary Bond",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 38,
-      "estimatedTime": "30 minutes",
-      "dependsOn": ["receive-commission"],
-      "description": "California requires every notary to hold a $15,000 surety bond for the duration of their 4-year commission. The bond protects the public — not you — against errors.",
-      "why": "Without filing your bond with the county clerk you are not legally authorized to notarize. The clerk won't process your oath of office without it.",
-      "links": [
-        {
-          "label": "NNA — Notary Bond",
-          "url": "https://www.nationalnotary.org/notary-bond"
-        },
-        {
-          "label": "Notary Rotary — Bond Options",
-          "url": "https://www.notaryrotary.com"
-        }
-      ],
-      "notes": [
-        "A $15,000 bond costs ~$38 for 4 years — it is very cheap because your personal liability is not capped by the bond.",
-        "Buy the bond before visiting the county clerk; you'll hand them the original.",
-        "The NNA bundles the bond with E&O insurance — worth considering."
-      ]
-    },
-    {
-      "id": "file-oath-and-bond",
-      "title": "File oath of office and bond with county clerk",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 30,
-      "estimatedTime": "1–2 hours (including travel)",
-      "dependsOn": ["receive-commission", "get-notary-bond"],
-      "description": "Bring your commission certificate and surety bond to the county clerk's office to take your oath of office and file both documents. In Murrieta, this is the Riverside County Clerk.",
-      "why": "California law requires this within 30 days of receiving your commission. Missing this deadline voids your commission and requires you to start over.",
-      "links": [
-        {
-          "label": "Riverside County Clerk — Notary Oath",
-          "url": "https://www.countyofriverside.us/government/departments-and-offices/assessor-county-clerk-recorder/notary-public"
-        }
-      ],
-      "notes": [
-        "Bring: commission certificate (original), original bond, government ID, and filing fee (~$30).",
-        "The clerk will administer the oath on the spot and stamp your bond.",
-        "Request a certified copy of your filed bond for your records.",
-        "After filing, you are legally authorized to perform notarial acts."
-      ],
-      "ai": {
-        "commonQuestions": [
-          "Where exactly do I go in Riverside County?",
-          "What if I miss the 30-day deadline?",
-          "Do I need an appointment?"
-        ],
-        "commonMistakes": [
-          "Bringing a photocopy of the bond instead of the original",
-          "Missing the 30-day window — this voids the commission entirely",
-          "Not requesting a certified copy of the filed bond for your records"
-        ],
-        "tips": [
-          "Go first thing in the morning — county clerk lines can be long",
-          "Call ahead to confirm hours and whether appointments are needed",
-          "Bring a check or cash — some county offices don't accept cards"
-        ]
-      }
-    },
-    {
-      "id": "get-eo-insurance",
-      "title": "Get Errors & Omissions (E&O) Insurance",
-      "required": false,
-      "skippable": true,
-      "reorderable": false,
-      "estimatedCost": 65,
-      "estimatedTime": "30 minutes",
-      "dependsOn": ["receive-commission"],
-      "description": "E&O insurance protects you personally if a notarization error causes financial harm to a client. Unlike the bond, E&O pays your legal defense costs.",
-      "why": "Your $15,000 bond protects the public, but if a claim is paid out against the bond, the surety company can come after you personally. E&O covers your liability. Essential if you plan to do loan signings.",
-      "links": [
-        {
-          "label": "NNA — E&O Insurance",
-          "url": "https://www.nationalnotary.org/errors-omissions-insurance"
-        }
-      ],
-      "notes": [
-        "NNA offers $25,000 E&O for ~$65/year. Bundle with bond for a discount.",
-        "If you do loan signings, many title companies require proof of E&O before assigning jobs."
-      ]
-    },
-    {
-      "id": "order-notary-seal",
-      "title": "Order your official notary seal",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 35,
-      "estimatedTime": "5 minutes to order; 3–5 business days to arrive",
-      "dependsOn": ["receive-commission"],
-      "description": "Order your official California notary rubber stamp (inked seal). California law requires the seal to include your name, commission number, county, and expiration date.",
-      "why": "You legally cannot complete a notarization without affixing your seal. Every document you notarize requires it.",
-      "links": [
-        {
-          "label": "NNA — Notary Stamps",
-          "url": "https://www.nationalnotary.org/notary-supplies/stamps-seals"
-        },
-        {
-          "label": "Notary Rotary — Stamps",
-          "url": "https://www.notaryrotary.com/supplies"
-        }
-      ],
-      "notes": [
-        "Order immediately after receiving your commission — don't wait.",
-        "Get a high-quality ink stamp ($25–$45). Cheap stamps leave illegible impressions.",
-        "California requires a rectangular stamp (not embosser) for most documents.",
-        "Consider ordering two stamps in case one runs out of ink mid-assignment."
-      ]
-    },
-    {
-      "id": "order-notary-journal",
-      "title": "Purchase a notary journal",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 22,
-      "estimatedTime": "5 minutes to order",
-      "dependsOn": ["receive-commission"],
-      "description": "California requires notaries to maintain a sequential journal of every notarial act performed. Purchase an official bound notary journal.",
-      "why": "Keeping a journal is required by California law (Government Code §8206). It is your legal record and your best defense if a notarization is ever challenged.",
-      "links": [
-        {
-          "label": "NNA — Notary Journals",
-          "url": "https://www.nationalnotary.org/notary-supplies/journals"
-        }
-      ],
-      "notes": [
-        "Use a sewn-bound journal — California does not allow loose-leaf or spiral-bound.",
-        "Never remove pages or use white-out. Draw a line through blank entries.",
-        "Journals must be kept for 10 years after the last entry."
-      ]
-    },
-    {
-      "id": "order-thumbprint-pad",
-      "title": "Order a thumbprint pad",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 12,
-      "estimatedTime": "5 minutes to order",
-      "dependsOn": ["receive-commission"],
-      "description": "Purchase an archival-quality inkless thumbprint pad for your notary kit.",
-      "why": "California law requires notaries to take a right thumbprint for deed transfers and power of attorney documents. An inkless pad leaves a clean, legible print without staining documents.",
-      "links": [
-        {
-          "label": "NNA — Thumbprint Pads",
-          "url": "https://www.nationalnotary.org/notary-supplies/thumbprint-pads"
-        }
-      ],
-      "notes": [
-        "Use an inkless (latent) pad — ink pads can smear and stain documents.",
-        "Required by law for grant deeds, quitclaim deeds, and power of attorney documents.",
-        "Keep a spare — they wear out faster than you expect."
-      ]
-    },
-    {
-      "id": "order-loose-certificates",
-      "title": "Order loose notarial certificates",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 15,
-      "estimatedTime": "5 minutes to order",
-      "dependsOn": ["receive-commission"],
-      "description": "Stock acknowledgment and jurat certificate forms to attach when a document does not include its own notarial wording.",
-      "why": "Many clients present documents with no notarial wording printed on them. You cannot add wording to the document itself — you must attach a loose certificate. Without these, you cannot complete the notarization.",
-      "links": [
-        {
-          "label": "NNA — Notary Certificates",
-          "url": "https://www.nationalnotary.org/notary-supplies/certificates"
-        }
-      ],
-      "notes": [
-        "Stock both acknowledgment and jurat forms — they are used for different document types.",
-        "Certificates must include your name, county, commission expiration date, and commission number.",
-        "Order pre-printed California-compliant forms — do not use generic ones from other states."
-      ]
-    },
-    {
-      "id": "assemble-field-kit",
-      "title": "Assemble your mobile notary field kit",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 75,
-      "estimatedTime": "1–2 hours",
-      "dependsOn": ["receive-commission"],
-      "description": "Assemble a professional kit you bring to every appointment: clipboard, quality pens, stapler, business cards, receipt book, portable phone charger, and a messenger bag or briefcase.",
-      "why": "A complete, organized field kit is what separates professionals from amateurs. Clients notice when you arrive prepared. Missing a pen or stapler at a loan signing is not acceptable.",
-      "links": [
-        {
-          "label": "NNA — Notary Supply Kits",
-          "url": "https://www.nationalnotary.org/notary-supplies"
-        }
-      ],
-      "notes": [
-        "Clipboard: essential for signings at kitchen tables or hospitals where there's no flat surface.",
-        "Pens: bring multiple black ballpoint pens — most lenders require black ink.",
-        "Stapler: loan packages have many loose pages that need to be bound.",
-        "Business cards: hand one to every client — referrals are your best marketing.",
-        "Receipt book: for documenting cash and check payments.",
-        "Portable charger: your phone is your GPS and your camera — keep it charged.",
-        "Bag: a professional messenger bag or briefcase signals competence."
-      ],
-      "ai": {
-        "commonQuestions": [
-          "What's the most important thing to have in my kit?",
-          "Do I really need a stapler?",
-          "What kind of bag should I use?"
-        ],
-        "commonMistakes": [
-          "Showing up without enough pens — bring at least 4",
-          "Using a backpack instead of a professional bag — first impressions matter",
-          "No portable charger — dead phone means no GPS to the next appointment",
-          "Forgetting receipt book — clients paying cash need documentation"
-        ],
-        "tips": [
-          "Keep a pre-packed kit in your car so you're always ready",
-          "Blue ink pen for your own use (distinguishes your signature from client signatures), black for clients",
-          "Add a small flashlight for hospital parking garages and poor lighting"
-        ]
-      }
-    },
-    {
-      "id": "order-business-cards",
-      "title": "Order business cards",
+      "id": "setup-yelp",
+      "phase": "online-presence",
+      "title": "Create a Yelp business listing",
       "required": false,
       "skippable": true,
       "reorderable": true,
-      "estimatedCost": 25,
-      "estimatedTime": "30 minutes to design; 3–5 days to arrive",
-      "dependsOn": ["choose-business-name"],
-      "description": "Order professional business cards with your name, phone number, website, and services.",
-      "why": "Every appointment is a referral opportunity. Handing a client your card takes 5 seconds and can generate $100+ in future business. Many clients keep the card and call again months later.",
-      "links": [
-        { "label": "Vistaprint", "url": "https://www.vistaprint.com" },
-        { "label": "Canva (design)", "url": "https://www.canva.com" }
-      ],
-      "notes": [
-        "Include: your name, phone, website, and 'California Notary Public'.",
-        "Consider adding your commission expiration year so clients know you're active.",
-        "Vistaprint regularly has deals — 500 cards for under $25.",
-        "Keep a stack in your field kit and your car at all times."
-      ]
-    },
-    {
-      "id": "articles-of-organization",
-      "title": "File Articles of Organization with California SOS",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 70,
-      "estimatedTime": "1 hour",
-      "dependsOn": ["choose-business-name"],
-      "conditions": [
-        { "field": "businessStructure", "operator": "eq", "value": "llc" }
-      ],
-      "description": "File Form LLC-1 with the California Secretary of State to officially form your LLC.",
-      "why": "This is the legal document that creates your LLC and separates your personal assets from business liability.",
-      "links": [
-        {
-          "label": "California SOS — LLC Formation",
-          "url": "https://bizfileonline.sos.ca.gov"
-        }
-      ],
-      "notes": [
-        "Filing fee is $70. Online filing is fastest.",
-        "Your LLC name must include 'LLC' or 'Limited Liability Company.'",
-        "California also charges an $800/year minimum franchise tax starting in year two."
-      ]
-    },
-    {
-      "id": "operating-agreement",
-      "title": "Draft an LLC Operating Agreement",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
       "estimatedCost": 0,
-      "estimatedTime": "1–2 hours",
-      "dependsOn": ["articles-of-organization"],
-      "conditions": [
-        { "field": "businessStructure", "operator": "eq", "value": "llc" }
-      ],
-      "description": "Create an operating agreement that defines ownership, management, and operating rules for your LLC. California law requires one even for single-member LLCs.",
-      "why": "Without an operating agreement, a court may disregard your LLC status and hold you personally liable. It also clarifies how the business is run.",
+      "estimatedTime": "30 minutes",
+      "dependsOn": ["setup-google-business"],
+      "description": "Claim or create a free Yelp business listing for your notary service.",
+      "why": "Yelp ranks well in local search results and some clients search there specifically. A complete profile with reviews adds credibility and diversifies your lead sources.",
       "links": [
-        {
-          "label": "California SOS — Business Forms",
-          "url": "https://www.sos.ca.gov/business-programs/business-entities/forms"
-        }
+        { "label": "Yelp for Business", "url": "https://biz.yelp.com" }
       ],
       "notes": [
-        "A basic single-member LLC operating agreement can be drafted for free using online templates.",
-        "You do not file this with the state — keep it in your records.",
-        "If you have a business bank account, the bank may ask for a copy."
+        "The free listing is sufficient — decline paid advertising until you see organic results.",
+        "Respond to every review, positive or negative.",
+        "Ask satisfied clients to leave a Yelp review."
       ]
     },
     {
-      "id": "statement-of-information",
-      "title": "File Statement of Information with California SOS",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 20,
+      "id": "setup-bing-places",
+      "phase": "online-presence",
+      "title": "Create a Bing Places listing",
+      "required": false,
+      "skippable": true,
+      "reorderable": true,
+      "estimatedCost": 0,
       "estimatedTime": "20 minutes",
-      "dependsOn": ["articles-of-organization"],
-      "conditions": [
-        { "field": "businessStructure", "operator": "eq", "value": "llc" }
-      ],
-      "stateModel": {
-        "states": ["not_started", "in_progress", "waiting", "completed", "expired"],
-        "waitLabel": "Waiting for SOS confirmation"
-      },
-      "description": "File Form LLC-12 with the Secretary of State within 90 days of formation, then every 2 years after that.",
-      "why": "This is a required filing that keeps your LLC in good standing. Failure to file results in penalties and eventually suspension.",
+      "dependsOn": ["setup-google-business"],
+      "description": "Claim or create a free Bing Places for Business listing.",
+      "why": "Bing has a meaningful share of searches, especially among older demographics who use Windows defaults. A free listing takes 20 minutes and captures leads you would otherwise miss.",
       "links": [
-        {
-          "label": "File Statement of Information",
-          "url": "https://bizfileonline.sos.ca.gov"
-        }
+        { "label": "Bing Places for Business", "url": "https://www.bingplaces.com" }
       ],
       "notes": [
-        "Filing fee is $20.",
-        "You must file again every 2 years — set a reminder.",
-        "File online at BizFile for the fastest processing."
+        "You can import your Google Business Profile directly into Bing Places — it takes 5 minutes.",
+        "Completely free."
       ]
     },
     {
-      "id": "file-fbn",
-      "title": "File a Fictitious Business Name (DBA)",
+      "id": "setup-apple-maps",
+      "phase": "online-presence",
+      "title": "Add your business to Apple Business Connect",
       "required": false,
       "skippable": true,
-      "reorderable": false,
-      "estimatedCost": 35,
-      "estimatedTime": "1 hour",
-      "dependsOn": ["choose-business-name"],
-      "conditions": [
-        { "field": "businessStructure", "operator": "eq", "value": "sole_proprietor" }
-      ],
-      "stateModel": {
-        "states": ["not_started", "in_progress", "waiting", "completed"],
-        "waitLabel": "Waiting for county clerk acceptance"
-      },
-      "description": "If you are a sole proprietor operating under any name other than your own legal name, you must file a Fictitious Business Name (FBN) statement with the Riverside County Clerk.",
-      "why": "Operating under a business name without filing an FBN is illegal in California. It also prevents you from opening a business bank account under that name.",
-      "links": [
-        {
-          "label": "Riverside County — FBN Filing",
-          "url": "https://www.countyofriverside.us/government/departments-and-offices/assessor-county-clerk-recorder/fictitious-business-name"
-        }
-      ],
-      "notes": [
-        "Filing fee varies by county; Riverside County is ~$35 for the first name.",
-        "You can file in person or by mail.",
-        "After filing, you must publish a newspaper notice — see the next task.",
-        "Skip this task if you plan to operate under your full legal name."
-      ]
-    },
-    {
-      "id": "publish-fbn-notice",
-      "title": "Publish Fictitious Business Name notice in a newspaper",
-      "required": false,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 55,
-      "estimatedTime": "4 weeks (publishing period)",
-      "dependsOn": ["file-fbn"],
-      "conditions": [
-        { "field": "businessStructure", "operator": "eq", "value": "sole_proprietor" }
-      ],
-      "stateModel": {
-        "states": ["not_started", "waiting", "completed"],
-        "waitLabel": "Publication in progress (4 weeks)"
-      },
-      "description": "California law requires you to publish your FBN in a general-circulation newspaper in the county within 30 days of filing, once per week for 4 consecutive weeks.",
-      "why": "The publication is a legal requirement to make your FBN valid. Without it, the filing is not complete and you cannot use the business name legally.",
-      "links": [
-        {
-          "label": "Anza Valley Outlook (Murrieta area)",
-          "url": "https://www.anzavalleyoutlook.com"
-        },
-        {
-          "label": "Riverside County Adjudicated Papers List",
-          "url": "https://www.countyofriverside.us/government/departments-and-offices/assessor-county-clerk-recorder/fictitious-business-name"
-        }
-      ],
-      "notes": [
-        "Cost is typically $40–$75 depending on the newspaper.",
-        "The newspaper handles the proof of publication — they send you an affidavit after 4 weeks.",
-        "File the completed affidavit with the county clerk to complete the process."
-      ]
-    },
-    {
-      "id": "open-bank-account",
-      "title": "Open a business bank account",
-      "required": true,
-      "skippable": false,
       "reorderable": true,
       "estimatedCost": 0,
-      "estimatedTime": "1–2 hours",
-      "dependsOn": ["choose-business-name"],
-      "description": "Open a dedicated checking account for your notary business. Keep business income and expenses completely separate from personal finances.",
-      "why": "Commingling personal and business funds is the #1 bookkeeping mistake. A separate account makes taxes straightforward, supports your LLC status, and is required to accept business payments professionally.",
+      "estimatedTime": "20 minutes",
+      "dependsOn": ["setup-google-business"],
+      "description": "Claim your business on Apple Maps via Apple Business Connect.",
+      "why": "iPhone users use Apple Maps by default. A claimed listing with accurate info and photos ensures you appear in Apple Maps search results.",
       "links": [
-        { "label": "Relay (recommended, no fees)", "url": "https://relayfi.com" },
-        { "label": "Chase Business Checking", "url": "https://www.chase.com/business/banking/checking" }
+        { "label": "Apple Business Connect", "url": "https://businessconnect.apple.com" }
       ],
       "notes": [
-        "Relay is free and excellent for sole proprietors and LLCs.",
-        "You will need your FBN filing (sole prop) or Articles of Organization (LLC) to open the account.",
-        "Some banks require a minimum deposit; Relay does not."
+        "Requires an Apple ID.",
+        "Verification can take up to a week.",
+        "Add photos, hours, and a description similar to your Google profile."
       ]
     },
     {
-      "id": "setup-payment-processing",
-      "title": "Set up payment processing (Square or Stripe)",
+      "id": "setup-facebook-page",
+      "phase": "online-presence",
+      "title": "Create a Facebook Business page",
+      "required": false,
+      "skippable": true,
+      "reorderable": true,
+      "estimatedCost": 0,
+      "estimatedTime": "45 minutes",
+      "dependsOn": ["build-website"],
+      "description": "Create a Facebook Business page for your notary service.",
+      "why": "Many local clients find businesses via Facebook, especially referrals shared in community groups. A page also enables Facebook ads if you choose to run them later.",
+      "links": [
+        { "label": "Create a Facebook Page", "url": "https://www.facebook.com/pages/create" }
+      ],
+      "notes": [
+        "Fill out all fields completely — hours, services, website, phone.",
+        "Use your business name exactly as it appears on your Google listing.",
+        "Pin a professional photo or introduction post."
+      ]
+    },
+    {
+      "id": "join-facebook-groups",
+      "phase": "online-presence",
+      "title": "Join local Facebook community groups",
       "required": false,
       "skippable": true,
       "reorderable": true,
       "estimatedCost": 0,
       "estimatedTime": "30 minutes",
-      "dependsOn": ["open-bank-account"],
-      "conditions": [
-        { "field": "acceptsCreditCards", "operator": "eq", "value": true }
-      ],
-      "description": "Set up Square or Stripe to accept credit card payments from clients. Square includes a free card reader; Stripe is better for invoicing and online payments.",
-      "why": "Many clients prefer to pay by card. Offering card payments increases your close rate and makes you look more professional than cash-only competitors.",
+      "dependsOn": ["setup-facebook-page"],
+      "description": "Join local community and neighborhood Facebook groups in your service area and introduce yourself as the local notary.",
+      "why": "Community groups are where residents ask 'does anyone know a notary?' Being an active, helpful member means your name comes up organically when someone needs a notary.",
       "links": [
-        { "label": "Square", "url": "https://squareup.com" },
-        { "label": "Stripe", "url": "https://stripe.com" }
+        { "label": "Search Facebook for 'Murrieta community'", "url": "https://www.facebook.com/search/groups/?q=murrieta%20community" }
       ],
       "notes": [
-        "Square: 2.6% + $0.10 per tap/swipe. Free card reader included.",
-        "Stripe: 2.9% + $0.30 per transaction. Better for remote/online invoicing.",
-        "Both connect directly to your business bank account.",
-        "You can use both — Square at appointments, Stripe for invoice links."
-      ]
-    },
-    {
-      "id": "setup-accounting",
-      "title": "Set up accounting and mileage tracking",
-      "required": false,
-      "skippable": true,
-      "reorderable": true,
-      "estimatedCost": 0,
-      "estimatedTime": "1 hour",
-      "dependsOn": ["open-bank-account"],
-      "description": "Set up a simple system to track income and expenses. Even a spreadsheet beats nothing. Start tracking mileage immediately — it is your largest deduction.",
-      "why": "Tracking mileage, supplies, and fees from day one saves significant money at tax time. Mobile notaries have many deductible expenses: mileage, seal, journal, supplies, marketing, education.",
-      "links": [
-        { "label": "Wave (free)", "url": "https://www.waveapps.com" },
-        { "label": "MileIQ (mileage tracking)", "url": "https://www.mileiq.com" },
-        { "label": "QuickBooks Self-Employed", "url": "https://quickbooks.intuit.com/self-employed" }
-      ],
-      "notes": [
-        "Wave is completely free and sufficient for most solo notaries.",
-        "Track mileage from day one — the IRS standard mileage deduction is significant.",
-        "Key deductions: mileage, notary supplies, training, NNA membership, E&O insurance, marketing costs.",
-        "MileIQ automatically logs trips using your phone's GPS — well worth the subscription."
-      ]
-    },
-    {
-      "id": "apply-business-license",
-      "title": "Apply for a city business license",
-      "required": true,
-      "skippable": true,
-      "reorderable": true,
-      "estimatedCost": 50,
-      "estimatedTime": "1 hour",
-      "dependsOn": ["choose-business-name"],
-      "stateModel": {
-        "states": ["not_started", "in_progress", "waiting", "completed", "expired"],
-        "waitLabel": "Waiting for city approval"
-      },
-      "description": "Many California cities require a business license even for home-based sole proprietors. Requirements and fees vary by city.",
-      "why": "Operating without a required business license can result in fines. It also lends legitimacy when clients or signing services ask for your business credentials.",
-      "links": [
-        {
-          "label": "City of Murrieta — Business License",
-          "url": "https://www.murrietaca.gov/services/business-license"
-        },
-        {
-          "label": "City of Temecula — Business License",
-          "url": "https://temeculaca.gov/336/Business-License"
-        }
-      ],
-      "notes": [
-        "If you live in an unincorporated area (e.g., Winchester, Wildomar), check Riverside County instead — some unincorporated areas have no city license requirement.",
-        "Murrieta business license: ~$40–100/year depending on revenue.",
-        "Temecula business license: ~$50/year.",
-        "Skip this task only if you have confirmed your jurisdiction does not require one.",
-        "Business licenses typically renew annually — set a reminder."
-      ],
-      "ai": {
-        "commonQuestions": [
-          "Do I need a license if I work from home?",
-          "What if I serve multiple cities?",
-          "What happens if I skip this?"
-        ],
-        "commonMistakes": [
-          "Assuming home-based businesses don't need a license — most cities require one regardless",
-          "Getting a license only for the city you live in — you may need one for cities you regularly work in",
-          "Missing the annual renewal — operating on an expired license is the same as no license"
-        ],
-        "tips": [
-          "Call the city business license office before applying — they'll tell you exactly what's required",
-          "If you're in an unincorporated area, call Riverside County instead of a city",
-          "Some cities offer a home occupation permit instead of a standard business license — ask"
-        ]
-      }
-    },
-    {
-      "id": "join-nna",
-      "title": "Join the National Notary Association (NNA)",
-      "required": false,
-      "skippable": true,
-      "reorderable": true,
-      "estimatedCost": 69,
-      "estimatedTime": "20 minutes",
-      "description": "The NNA is the largest professional organization for notaries. Membership includes a hotline, legal resources, discounts on supplies, and the NNA Notary of the Year recognition.",
-      "why": "The NNA hotline alone is worth the membership — you can call with questions about tricky notarizations and get guidance from experts. Also required for some signing service platforms.",
-      "links": [
-        {
-          "label": "Join the NNA",
-          "url": "https://www.nationalnotary.org/membership"
-        }
-      ],
-      "notes": [
-        "Annual membership is ~$69.",
-        "NNA members get discounts on bonds, E&O, and supplies.",
-        "Some title companies require NNA membership before assigning loan signings."
-      ]
-    },
-    {
-      "id": "signing-agent-certification",
-      "title": "Get Certified Signing Agent (CSA) certification",
-      "required": false,
-      "skippable": true,
-      "reorderable": true,
-      "estimatedCost": 65,
-      "estimatedTime": "2–3 hours",
-      "dependsOn": ["receive-commission"],
-      "description": "The NNA Certified Signing Agent exam certifies you to handle real estate loan signings — the highest-paying segment of mobile notary work.",
-      "why": "Loan signings pay $75–$200+ per appointment. Most title companies and signing services require CSA certification and a background screening before assigning jobs.",
-      "links": [
-        {
-          "label": "NNA — Certified Signing Agent",
-          "url": "https://www.nationalnotary.org/certified-signing-agent"
-        }
-      ],
-      "notes": [
-        "NNA CSA exam is ~$65. Add a background screening (~$65) — most platforms require both.",
-        "Study a sample loan package before the exam.",
-        "Snapdocs, Signing Order, and most title companies require this before assigning work."
+        "Read each group's rules before posting — many don't allow direct advertising.",
+        "Offer value first (answer questions, be helpful). Introduce yourself as a local notary once.",
+        "Monitor groups for 'anyone know a notary?' posts — respond immediately."
       ]
     },
     {
       "id": "add-google-photos",
+      "phase": "online-presence",
       "title": "Post new photos to Google Business Profile",
       "required": false,
       "skippable": true,
@@ -875,66 +886,28 @@
       ]
     },
     {
-      "id": "setup-yelp",
-      "title": "Create a Yelp business listing",
+      "id": "join-nna",
+      "phase": "get-clients",
+      "title": "Join the National Notary Association (NNA)",
       "required": false,
       "skippable": true,
       "reorderable": true,
-      "estimatedCost": 0,
-      "estimatedTime": "30 minutes",
-      "dependsOn": ["setup-google-business"],
-      "description": "Claim or create a free Yelp business listing for your notary service.",
-      "why": "Yelp ranks well in local search results and some clients search there specifically. A complete profile with reviews adds credibility and diversifies your lead sources.",
-      "links": [
-        { "label": "Yelp for Business", "url": "https://biz.yelp.com" }
-      ],
-      "notes": [
-        "The free listing is sufficient — decline paid advertising until you see organic results.",
-        "Respond to every review, positive or negative.",
-        "Ask satisfied clients to leave a Yelp review."
-      ]
-    },
-    {
-      "id": "setup-bing-places",
-      "title": "Create a Bing Places listing",
-      "required": false,
-      "skippable": true,
-      "reorderable": true,
-      "estimatedCost": 0,
+      "estimatedCost": 69,
       "estimatedTime": "20 minutes",
-      "dependsOn": ["setup-google-business"],
-      "description": "Claim or create a free Bing Places for Business listing.",
-      "why": "Bing has a meaningful share of searches, especially among older demographics who use Windows defaults. A free listing takes 20 minutes and captures leads you would otherwise miss.",
+      "description": "The NNA is the largest professional organization for notaries. Membership includes a hotline, legal resources, discounts on supplies, and the NNA Notary of the Year recognition.",
+      "why": "The NNA hotline alone is worth the membership — you can call with questions about tricky notarizations and get guidance from experts. Also required for some signing service platforms.",
       "links": [
-        { "label": "Bing Places for Business", "url": "https://www.bingplaces.com" }
+        { "label": "Join the NNA", "url": "https://www.nationalnotary.org/membership" }
       ],
       "notes": [
-        "You can import your Google Business Profile directly into Bing Places — it takes 5 minutes.",
-        "Completely free."
-      ]
-    },
-    {
-      "id": "setup-apple-maps",
-      "title": "Add your business to Apple Business Connect",
-      "required": false,
-      "skippable": true,
-      "reorderable": true,
-      "estimatedCost": 0,
-      "estimatedTime": "20 minutes",
-      "dependsOn": ["setup-google-business"],
-      "description": "Claim your business on Apple Maps via Apple Business Connect.",
-      "why": "iPhone users use Apple Maps by default. A claimed listing with accurate info and photos ensures you appear in Apple Maps search results.",
-      "links": [
-        { "label": "Apple Business Connect", "url": "https://businessconnect.apple.com" }
-      ],
-      "notes": [
-        "Requires an Apple ID.",
-        "Verification can take up to a week.",
-        "Add photos, hours, and a description similar to your Google profile."
+        "Annual membership is ~$69.",
+        "NNA members get discounts on bonds, E&O, and supplies.",
+        "Some title companies require NNA membership before assigning loan signings."
       ]
     },
     {
       "id": "join-thumbtack",
+      "phase": "get-clients",
       "title": "Create a Thumbtack profile",
       "required": false,
       "skippable": true,
@@ -956,50 +929,29 @@
       ]
     },
     {
-      "id": "setup-facebook-page",
-      "title": "Create a Facebook Business page",
+      "id": "signing-agent-certification",
+      "phase": "get-clients",
+      "title": "Get Certified Signing Agent (CSA) certification",
       "required": false,
       "skippable": true,
       "reorderable": true,
-      "estimatedCost": 0,
-      "estimatedTime": "45 minutes",
-      "dependsOn": ["build-website"],
-      "description": "Create a Facebook Business page for your notary service.",
-      "why": "Many local clients find businesses via Facebook, especially referrals shared in community groups. A page also enables Facebook ads if you choose to run them later.",
+      "estimatedCost": 65,
+      "estimatedTime": "2–3 hours",
+      "dependsOn": ["receive-commission"],
+      "description": "The NNA Certified Signing Agent exam certifies you to handle real estate loan signings — the highest-paying segment of mobile notary work.",
+      "why": "Loan signings pay $75–$200+ per appointment. Most title companies and signing services require CSA certification and a background screening before assigning jobs.",
       "links": [
-        { "label": "Create a Facebook Page", "url": "https://www.facebook.com/pages/create" }
+        { "label": "NNA — Certified Signing Agent", "url": "https://www.nationalnotary.org/certified-signing-agent" }
       ],
       "notes": [
-        "Fill out all fields completely — hours, services, website, phone.",
-        "Use your business name exactly as it appears on your Google listing.",
-        "Pin a professional photo or introduction post."
-      ]
-    },
-    {
-      "id": "join-facebook-groups",
-      "title": "Join local Facebook community groups",
-      "required": false,
-      "skippable": true,
-      "reorderable": true,
-      "estimatedCost": 0,
-      "estimatedTime": "30 minutes",
-      "dependsOn": ["setup-facebook-page"],
-      "description": "Join local community and neighborhood Facebook groups in your service area and introduce yourself as the local notary.",
-      "why": "Community groups are where residents ask 'does anyone know a notary?' Being an active, helpful member means your name comes up organically when someone needs a notary.",
-      "links": [
-        {
-          "label": "Search Facebook for 'Murrieta community'",
-          "url": "https://www.facebook.com/search/groups/?q=murrieta%20community"
-        }
-      ],
-      "notes": [
-        "Read each group's rules before posting — many don't allow direct advertising.",
-        "Offer value first (answer questions, be helpful). Introduce yourself as a local notary once.",
-        "Monitor groups for 'anyone know a notary?' posts — respond immediately."
+        "NNA CSA exam is ~$65. Add a background screening (~$65) — most platforms require both.",
+        "Study a sample loan package before the exam.",
+        "Snapdocs, Signing Order, and most title companies require this before assigning work."
       ]
     },
     {
       "id": "join-signing-services",
+      "phase": "get-clients",
       "title": "Sign up for loan signing services",
       "required": false,
       "skippable": true,
@@ -1024,6 +976,7 @@
     },
     {
       "id": "accept-first-client",
+      "phase": "get-clients",
       "title": "Accept your first notarization",
       "required": true,
       "skippable": false,
@@ -1034,10 +987,7 @@
       "description": "You are now legally authorized to perform notarial acts. Accept your first client and complete your first journal entry.",
       "why": "This is what all the preparation has been building toward. Your commission is live, your supplies are ready, and you are legally authorized.",
       "links": [
-        {
-          "label": "California Notary Public Handbook",
-          "url": "https://www.sos.ca.gov/notary/notary-handbook"
-        }
+        { "label": "California Notary Public Handbook", "url": "https://www.sos.ca.gov/notary/notary-handbook" }
       ],
       "notes": [
         "Keep the California Notary Public Handbook bookmarked — reference it whenever you are unsure.",
@@ -1067,6 +1017,7 @@
     },
     {
       "id": "request-first-reviews",
+      "phase": "get-clients",
       "title": "Ask your first clients for Google reviews",
       "required": false,
       "skippable": true,
