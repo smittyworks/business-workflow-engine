@@ -42,6 +42,7 @@ export interface TaskAiMetadata {
 
 export interface WorkflowTask {
   id: string
+  phase?: string
   title: string
   description?: string
   why?: string
@@ -62,6 +63,12 @@ export interface WorkflowTask {
   notes?: string[]
 }
 
+export interface WorkflowPhase {
+  id: string
+  title: string
+  description?: string
+}
+
 export interface WorkflowTemplate {
   id: string
   industry: string
@@ -70,6 +77,7 @@ export interface WorkflowTemplate {
   county?: string | null
   businessStructures?: BusinessStructure[]
   version?: string
+  phases?: WorkflowPhase[]
   tasks: WorkflowTask[]
 }
 

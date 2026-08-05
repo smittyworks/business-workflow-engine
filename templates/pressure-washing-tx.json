@@ -2,10 +2,43 @@
   "id": "pressure-washing-tx",
   "industry": "Pressure Washing",
   "state": "TX",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "phases": [
+    {
+      "id": "foundation",
+      "title": "Foundation",
+      "description": "Name, structure, and legal setup"
+    },
+    {
+      "id": "equipment-insurance",
+      "title": "Equipment & Insurance",
+      "description": "Gear, chemicals, vehicle, and coverage"
+    },
+    {
+      "id": "operations",
+      "title": "Operations",
+      "description": "Pricing, quoting, payments, and bookkeeping"
+    },
+    {
+      "id": "marketing",
+      "title": "Marketing",
+      "description": "Google, website, and local presence"
+    },
+    {
+      "id": "get-clients",
+      "title": "Get Clients",
+      "description": "Land your first jobs and build reviews"
+    },
+    {
+      "id": "ongoing",
+      "title": "Ongoing",
+      "description": "Recurring maintenance and seasonal prep"
+    }
+  ],
   "tasks": [
     {
       "id": "choose-business-name",
+      "phase": "foundation",
       "title": "Choose a business name",
       "required": true,
       "skippable": false,
@@ -40,27 +73,8 @@
       }
     },
     {
-      "id": "register-domain",
-      "title": "Register a domain name",
-      "required": true,
-      "skippable": false,
-      "reorderable": false,
-      "estimatedCost": 15,
-      "estimatedTime": "30 minutes",
-      "dependsOn": ["choose-business-name"],
-      "description": "Register a .com domain that matches or closely matches your business name. Use Namecheap, Google Domains, or Cloudflare Registrar.",
-      "why": "Even if you land jobs entirely through word of mouth, customers will Google you. A domain also lets you create a professional email address (yourname@yourbusiness.com).",
-      "links": [
-        { "label": "Namecheap", "url": "https://www.namecheap.com" },
-        { "label": "Cloudflare Registrar (at-cost pricing)", "url": "https://www.cloudflare.com/products/registrar/" }
-      ],
-      "notes": [
-        "Aim for a .com — alternatives like .net or .co look less established to homeowners.",
-        "Register for 2+ years and enable auto-renew so you don't lose it."
-      ]
-    },
-    {
       "id": "choose-business-structure",
+      "phase": "foundation",
       "title": "Choose and register a business structure",
       "required": true,
       "skippable": false,
@@ -98,6 +112,7 @@
     },
     {
       "id": "get-ein",
+      "phase": "foundation",
       "title": "Get an EIN from the IRS",
       "required": true,
       "skippable": false,
@@ -117,6 +132,7 @@
     },
     {
       "id": "open-business-bank-account",
+      "phase": "foundation",
       "title": "Open a business bank account",
       "required": true,
       "skippable": false,
@@ -137,6 +153,7 @@
     },
     {
       "id": "file-assumed-name",
+      "phase": "foundation",
       "title": "File an Assumed Name Certificate (DBA) if needed",
       "required": false,
       "skippable": true,
@@ -153,7 +170,29 @@
       ]
     },
     {
+      "id": "register-domain",
+      "phase": "foundation",
+      "title": "Register a domain name",
+      "required": true,
+      "skippable": false,
+      "reorderable": false,
+      "estimatedCost": 15,
+      "estimatedTime": "30 minutes",
+      "dependsOn": ["choose-business-name"],
+      "description": "Register a .com domain that matches or closely matches your business name. Use Namecheap, Google Domains, or Cloudflare Registrar.",
+      "why": "Even if you land jobs entirely through word of mouth, customers will Google you. A domain also lets you create a professional email address (yourname@yourbusiness.com).",
+      "links": [
+        { "label": "Namecheap", "url": "https://www.namecheap.com" },
+        { "label": "Cloudflare Registrar (at-cost pricing)", "url": "https://www.cloudflare.com/products/registrar/" }
+      ],
+      "notes": [
+        "Aim for a .com — alternatives like .net or .co look less established to homeowners.",
+        "Register for 2+ years and enable auto-renew so you don't lose it."
+      ]
+    },
+    {
       "id": "get-liability-insurance",
+      "phase": "equipment-insurance",
       "title": "Get general liability insurance",
       "required": true,
       "skippable": false,
@@ -192,6 +231,7 @@
     },
     {
       "id": "buy-equipment",
+      "phase": "equipment-insurance",
       "title": "Purchase pressure washing equipment",
       "required": true,
       "skippable": false,
@@ -230,6 +270,7 @@
     },
     {
       "id": "buy-chemicals",
+      "phase": "equipment-insurance",
       "title": "Source chemicals and cleaning supplies",
       "required": true,
       "skippable": false,
@@ -248,6 +289,7 @@
     },
     {
       "id": "get-vehicle-setup",
+      "phase": "equipment-insurance",
       "title": "Set up your vehicle or trailer",
       "required": true,
       "skippable": false,
@@ -264,7 +306,122 @@
       ]
     },
     {
+      "id": "create-quote-template",
+      "phase": "operations",
+      "title": "Create a quote and invoice template",
+      "required": true,
+      "skippable": false,
+      "reorderable": true,
+      "estimatedCost": 0,
+      "estimatedTime": "2–3 hours",
+      "description": "Set up a simple quoting and invoicing system. Jobber, Housecall Pro, and ServiceTitan Limitless all have free tiers. At minimum, create a PDF quote template in Google Docs.",
+      "why": "Customers won't pay without an invoice. A quote that looks professional closes more jobs than a text message with a number. You also need records for taxes.",
+      "links": [
+        { "label": "Jobber — Field Service Management", "url": "https://getjobber.com" },
+        { "label": "Housecall Pro", "url": "https://www.housecallpro.com" }
+      ],
+      "notes": [
+        "Include line items for each service area (driveway, house wash, deck, etc.) — itemized quotes close better.",
+        "Add a payment link (Stripe, Square) to your invoice — getting paid the same day as the job is achievable.",
+        "Collect a deposit on large jobs ($300+) before showing up."
+      ]
+    },
+    {
+      "id": "price-services",
+      "phase": "operations",
+      "title": "Set your service prices",
+      "required": true,
+      "skippable": false,
+      "reorderable": true,
+      "estimatedCost": 0,
+      "estimatedTime": "2–3 hours",
+      "description": "Research competitor pricing in your area (Google, Yelp, Thumbtack) and set rates for your core services: driveway cleaning (per sq ft or flat), house wash (by linear ft or sq ft), deck cleaning, fence cleaning.",
+      "why": "Underpricing is the most common mistake new operators make — they're busy but not profitable. Know your costs (equipment depreciation, chemicals, fuel, insurance) before setting any price.",
+      "notes": [
+        "Texas market rates: driveways $150–$350, house wash $250–$600, deck $200–$500.",
+        "Charge a minimum job fee ($100–150) — small jobs at a flat rate aren't worth the drive.",
+        "Don't compete on price — compete on responsiveness, professionalism, and reviews."
+      ],
+      "ai": {
+        "commonQuestions": [
+          "Should I charge by square foot or flat rate?",
+          "How do I price a house wash vs. a soft wash?",
+          "What should my minimum job fee be?"
+        ],
+        "commonMistakes": [
+          "Pricing too low to 'build a client base' — you'll attract bargain hunters, not loyal customers",
+          "Not accounting for drive time and setup time in your pricing",
+          "Giving an exact quote without seeing the job — always qualify square footage and condition first"
+        ],
+        "tips": [
+          "Track your time per job for the first month — you'll learn exactly what your effective hourly rate is",
+          "Upsell adjacent services (fence, patio furniture, trash cans) while you're already on site",
+          "Raise prices after your first 10 reviews — early low prices shouldn't become your brand"
+        ]
+      }
+    },
+    {
+      "id": "setup-payment-processing",
+      "phase": "operations",
+      "title": "Set up payment processing",
+      "required": true,
+      "skippable": false,
+      "reorderable": true,
+      "estimatedCost": 50,
+      "estimatedTime": "1–2 hours",
+      "dependsOn": ["open-business-bank-account"],
+      "description": "Set up Square, Stripe, or a field service app with built-in payments (Jobber, Housecall Pro). Accept credit cards on-site and via invoice link. Add a card reader for in-person payments.",
+      "why": "Customers who can pay by card pay faster and more often. 'Cash only' limits your market and creates a paper trail problem at tax time.",
+      "links": [
+        { "label": "Square for Service Businesses", "url": "https://squareup.com/us/en/services" }
+      ],
+      "notes": [
+        "Square charges 2.6% + $0.10 per tap/swipe — factor this into your pricing.",
+        "Invoice links let customers pay from their phone the moment they receive the invoice.",
+        "Never leave a job without being paid or having a confirmed payment method."
+      ]
+    },
+    {
+      "id": "bookkeeping-setup",
+      "phase": "operations",
+      "title": "Set up basic bookkeeping",
+      "required": true,
+      "skippable": false,
+      "reorderable": true,
+      "estimatedCost": 180,
+      "estimatedTime": "2–3 hours",
+      "dependsOn": ["open-business-bank-account"],
+      "description": "Connect your business bank account to Wave (free) or QuickBooks Simple Start ($15/month). Categorize every transaction from day one. Set aside 25–30% of every payment for self-employment taxes.",
+      "why": "Self-employment tax (15.3%) plus income tax will take 25–30% of your net profit. Operators who don't track this get hit with a surprise tax bill in April. Bookkeeping from day one also makes Schedule C simple.",
+      "links": [
+        { "label": "Wave Accounting (free)", "url": "https://www.waveapps.com" }
+      ],
+      "notes": [
+        "Open a separate savings account and auto-transfer 25% of every deposit into it for taxes.",
+        "Make quarterly estimated tax payments (April 15, June 15, Sept 15, Jan 15) to avoid penalties.",
+        "Keep receipts for equipment, chemicals, fuel, insurance, and vehicle expenses — all deductible."
+      ],
+      "ai": {
+        "commonQuestions": [
+          "Do I need an accountant or can I do this myself?",
+          "What expenses can I deduct?",
+          "When do I need to pay quarterly taxes?"
+        ],
+        "commonMistakes": [
+          "Mixing personal and business expenses — this makes tax time a nightmare",
+          "Not setting aside money for taxes and getting hit with a large bill in April",
+          "Missing the quarterly estimated tax payment deadlines"
+        ],
+        "tips": [
+          "Even if you use software, a one-hour consult with a CPA at tax time is worth $200",
+          "Your vehicle is likely your largest deduction — track mileage from day one (IRS standard rate is 67¢/mile for 2024)",
+          "Equipment purchases can often be fully deducted in year one under Section 179"
+        ]
+      }
+    },
+    {
       "id": "setup-google-business",
+      "phase": "marketing",
       "title": "Create a Google Business Profile",
       "required": true,
       "skippable": false,
@@ -306,6 +463,7 @@
     },
     {
       "id": "build-website",
+      "phase": "marketing",
       "title": "Build a basic website",
       "required": false,
       "skippable": true,
@@ -322,60 +480,26 @@
       ]
     },
     {
-      "id": "create-quote-template",
-      "title": "Create a quote and invoice template",
-      "required": true,
-      "skippable": false,
+      "id": "join-local-networks",
+      "phase": "marketing",
+      "title": "Join local business networks and lead groups",
+      "required": false,
+      "skippable": true,
       "reorderable": true,
-      "estimatedCost": 0,
-      "estimatedTime": "2–3 hours",
-      "description": "Set up a simple quoting and invoicing system. Jobber, Housecall Pro, and ServiceTitan Limitless all have free tiers. At minimum, create a PDF quote template in Google Docs.",
-      "why": "Customers won't pay without an invoice. A quote that looks professional closes more jobs than a text message with a number. You also need records for taxes.",
-      "links": [
-        { "label": "Jobber — Field Service Management", "url": "https://getjobber.com" },
-        { "label": "Housecall Pro", "url": "https://www.housecallpro.com" }
-      ],
+      "estimatedCost": 200,
+      "estimatedTime": "Ongoing",
+      "dependsOn": ["get-first-jobs"],
+      "description": "Join your local Chamber of Commerce, a BNI chapter, or a home services Facebook group. Build referral relationships with realtors, property managers, and house cleaners who serve the same homeowners.",
+      "why": "Realtors routinely need driveways cleaned before listing. Property managers have recurring accounts. These referral relationships can each become $5,000–15,000 in annual revenue.",
       "notes": [
-        "Include line items for each service area (driveway, house wash, deck, etc.) — itemized quotes close better.",
-        "Add a payment link (Stripe, Square) to your invoice — getting paid the same day as the job is achievable.",
-        "Collect a deposit on large jobs ($300+) before showing up."
+        "BNI (Business Network International) chapters allow one member per trade — get there first.",
+        "Reach out to 5 local realtors directly — offer a referral fee for new clients.",
+        "House cleaners, landscapers, and handymen serve your exact customer — partner with them."
       ]
     },
     {
-      "id": "price-services",
-      "title": "Set your service prices",
-      "required": true,
-      "skippable": false,
-      "reorderable": true,
-      "estimatedCost": 0,
-      "estimatedTime": "2–3 hours",
-      "description": "Research competitor pricing in your area (Google, Yelp, Thumbtack) and set rates for your core services: driveway cleaning (per sq ft or flat), house wash (by linear ft or sq ft), deck cleaning, fence cleaning.",
-      "why": "Underpricing is the most common mistake new operators make — they're busy but not profitable. Know your costs (equipment depreciation, chemicals, fuel, insurance) before setting any price.",
-      "notes": [
-        "Texas market rates: driveways $150–$350, house wash $250–$600, deck $200–$500.",
-        "Charge a minimum job fee ($100–150) — small jobs at a flat rate aren't worth the drive.",
-        "Don't compete on price — compete on responsiveness, professionalism, and reviews."
-      ],
-      "ai": {
-        "commonQuestions": [
-          "Should I charge by square foot or flat rate?",
-          "How do I price a house wash vs. a soft wash?",
-          "What should my minimum job fee be?"
-        ],
-        "commonMistakes": [
-          "Pricing too low to 'build a client base' — you'll attract bargain hunters, not loyal customers",
-          "Not accounting for drive time and setup time in your pricing",
-          "Giving an exact quote without seeing the job — always qualify square footage and condition first"
-        ],
-        "tips": [
-          "Track your time per job for the first month — you'll learn exactly what your effective hourly rate is",
-          "Upsell adjacent services (fence, patio furniture, trash cans) while you're already on site",
-          "Raise prices after your first 10 reviews — early low prices shouldn't become your brand"
-        ]
-      }
-    },
-    {
       "id": "get-first-jobs",
+      "phase": "get-clients",
       "title": "Get your first 3–5 jobs",
       "required": true,
       "skippable": false,
@@ -409,44 +533,8 @@
       }
     },
     {
-      "id": "setup-payment-processing",
-      "title": "Set up payment processing",
-      "required": true,
-      "skippable": false,
-      "reorderable": true,
-      "estimatedCost": 50,
-      "estimatedTime": "1–2 hours",
-      "dependsOn": ["open-business-bank-account"],
-      "description": "Set up Square, Stripe, or a field service app with built-in payments (Jobber, Housecall Pro). Accept credit cards on-site and via invoice link. Add a card reader for in-person payments.",
-      "why": "Customers who can pay by card pay faster and more often. 'Cash only' limits your market and creates a paper trail problem at tax time.",
-      "links": [
-        { "label": "Square for Service Businesses", "url": "https://squareup.com/us/en/services" }
-      ],
-      "notes": [
-        "Square charges 2.6% + $0.10 per tap/swipe — factor this into your pricing.",
-        "Invoice links let customers pay from their phone the moment they receive the invoice.",
-        "Never leave a job without being paid or having a confirmed payment method."
-      ]
-    },
-    {
-      "id": "join-local-networks",
-      "title": "Join local business networks and lead groups",
-      "required": false,
-      "skippable": true,
-      "reorderable": true,
-      "estimatedCost": 200,
-      "estimatedTime": "Ongoing",
-      "dependsOn": ["get-first-jobs"],
-      "description": "Join your local Chamber of Commerce, a BNI chapter, or a home services Facebook group. Build referral relationships with realtors, property managers, and house cleaners who serve the same homeowners.",
-      "why": "Realtors routinely need driveways cleaned before listing. Property managers have recurring accounts. These referral relationships can each become $5,000–15,000 in annual revenue.",
-      "notes": [
-        "BNI (Business Network International) chapters allow one member per trade — get there first.",
-        "Reach out to 5 local realtors directly — offer a referral fee for new clients.",
-        "House cleaners, landscapers, and handymen serve your exact customer — partner with them."
-      ]
-    },
-    {
       "id": "recurring-equipment-maintenance",
+      "phase": "ongoing",
       "title": "Maintain equipment after every 50 hours of use",
       "required": true,
       "skippable": false,
@@ -465,6 +553,7 @@
     },
     {
       "id": "seasonal-prep",
+      "phase": "ongoing",
       "title": "Winterize or seasonal prep",
       "required": true,
       "skippable": false,
@@ -480,43 +569,6 @@
         "Use Pump Guard or similar protector — it's $10 and saves hundreds.",
         "Spring is your busiest season — raise prices slightly in March–May when demand peaks."
       ]
-    },
-    {
-      "id": "bookkeeping-setup",
-      "title": "Set up basic bookkeeping",
-      "required": true,
-      "skippable": false,
-      "reorderable": true,
-      "estimatedCost": 180,
-      "estimatedTime": "2–3 hours",
-      "dependsOn": ["open-business-bank-account"],
-      "description": "Connect your business bank account to Wave (free) or QuickBooks Simple Start ($15/month). Categorize every transaction from day one. Set aside 25–30% of every payment for self-employment taxes.",
-      "why": "Self-employment tax (15.3%) plus income tax will take 25–30% of your net profit. Operators who don't track this get hit with a surprise tax bill in April. Bookkeeping from day one also makes Schedule C simple.",
-      "links": [
-        { "label": "Wave Accounting (free)", "url": "https://www.waveapps.com" }
-      ],
-      "notes": [
-        "Open a separate savings account and auto-transfer 25% of every deposit into it for taxes.",
-        "Make quarterly estimated tax payments (April 15, June 15, Sept 15, Jan 15) to avoid penalties.",
-        "Keep receipts for equipment, chemicals, fuel, insurance, and vehicle expenses — all deductible."
-      ],
-      "ai": {
-        "commonQuestions": [
-          "Do I need an accountant or can I do this myself?",
-          "What expenses can I deduct?",
-          "When do I need to pay quarterly taxes?"
-        ],
-        "commonMistakes": [
-          "Mixing personal and business expenses — this makes tax time a nightmare",
-          "Not setting aside money for taxes and getting hit with a large bill in April",
-          "Missing the quarterly estimated tax payment deadlines"
-        ],
-        "tips": [
-          "Even if you use software, a one-hour consult with a CPA at tax time is worth $200",
-          "Your vehicle is likely your largest deduction — track mileage from day one (IRS standard rate is 67¢/mile for 2024)",
-          "Equipment purchases can often be fully deducted in year one under Section 179"
-        ]
-      }
     }
   ]
 }
