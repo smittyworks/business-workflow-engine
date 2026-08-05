@@ -7,7 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { US_STATES } from '@/lib/wizard'
+import { US_STATES, hasTemplate } from '@/lib/wizard'
 import type { StepProps } from './step-props'
 import { WizardNav } from './wizard-nav'
 
@@ -45,6 +45,14 @@ export function StepLocation({ answers, update, onNext, onBack }: StepProps) {
           Used to determine city-specific license requirements.
         </p>
       </div>
+
+      {answers.state && answers.industry && (
+        <p className={`text-xs ${hasTemplate(answers.industry, answers.state) ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground'}`}>
+          {hasTemplate(answers.industry, answers.state)
+            ? '✓ A template is available for this industry and state.'
+            : 'No template yet for this combination — one may be coming soon.'}
+        </p>
+      )}
 
       <WizardNav onBack={onBack} onNext={onNext} canProceed={canProceed} />
     </div>
