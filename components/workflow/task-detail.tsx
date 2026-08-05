@@ -33,6 +33,7 @@ export function TaskDetail({ task, onClose, store, userContext }: TaskDetailProp
   const [aiText, setAiText] = useState('')
   const [aiLoading, setAiLoading] = useState(false)
   const abortRef = useRef<AbortController | null>(null)
+  const aiBottomRef = useRef<HTMLDivElement | null>(null)
 
   // Reset AI response whenever the selected task changes
   useEffect(() => {
@@ -71,6 +72,7 @@ export function TaskDetail({ task, onClose, store, userContext }: TaskDetailProp
         const { done, value } = await reader.read()
         if (done) break
         setAiText((prev) => prev + decoder.decode(value, { stream: true }))
+        aiBottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
       }
     } catch (e) {
       if ((e as Error).name !== 'AbortError') {
@@ -210,6 +212,7 @@ export function TaskDetail({ task, onClose, store, userContext }: TaskDetailProp
                 >
                   {aiText}
                 </ReactMarkdown>
+                <div ref={aiBottomRef} />
               </div>
             )}
           </div>
